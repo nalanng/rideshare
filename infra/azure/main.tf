@@ -23,6 +23,9 @@ provider "azurerm" {
     }
   }
   subscription_id = var.subscription_id
+  # Not in the provider's default registration set; a fresh subscription
+  # otherwise fails with MissingSubscriptionRegistration for Microsoft.App.
+  resource_providers_to_register = ["Microsoft.App"]
 }
 
 provider "azapi" {}
