@@ -1,0 +1,57 @@
+name: Destroy environment
+
+# Manual only. Removes everything in infra/gcp and infra/azure to stop costs
+# (e.g. after recording the demo). Bootstrap and identity stacks are kept.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type "destroy" to confirm
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  TF_IN_AUTOMATION: "true"
+  TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  TF_VAR_tfstate_resource_group: ${{ vars.TFSTATE_RESOURCE_GROUP }}
+  TF_VAR_tfstate_storage_account: ${{ vars.TFSTATE_STORAGE }}
+  TF_VAR_gcp_project_id: ${{ vars.GCP_PROJECT_ID }}
+  TF_VAR_gcp_project_number: ${{ vars.GCP_PROJECT_NUMBER }}
+  TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+  TF_VAR_project_number: ${{ vars.GCP_PROJECT_NUMBER }}
+
+jobs:
+  destroy:
+    if: inputs.confirm == 'destroy'
+    runs-on: ubuntu-latest
+    environment: destroy # matches the "environment:destroy" federated credential
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+
+      - name: "Destroy Google Cloud (first, because it reads the Azure state)"
+        working-directory: infra/gcp
+        run: |
+          terraform init -input=false -backend-config="bucket=${{ vars.GCP_TFSTATE_BUCKET }}"
+          terraform destroy -input=false -auto-approve
+
+      - name: Destroy Azure
+        working-directory: infra/azure
+        run: |
+          terraform init -input=false \
+            -backend-config="resource_group_name=${{ vars.TFSTATE_RESOURCE_GROUP }}" \
+            -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE }}"
+          terraform destroy -input=false -auto-approve -var "api_image=unused"

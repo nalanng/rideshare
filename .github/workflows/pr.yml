@@ -1,0 +1,153 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write # OIDC to Azure and Google Cloud, no stored cloud credentials
+  pull-requests: write # post the Terraform plan as a comment
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  # Azure (Terraform azurerm backend + provider) via OIDC
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  TF_IN_AUTOMATION: "true"
+  TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  TF_VAR_tfstate_resource_group: ${{ vars.TFSTATE_RESOURCE_GROUP }}
+  TF_VAR_tfstate_storage_account: ${{ vars.TFSTATE_STORAGE }}
+  TF_VAR_gcp_project_id: ${{ vars.GCP_PROJECT_ID }}
+  TF_VAR_gcp_project_number: ${{ vars.GCP_PROJECT_NUMBER }}
+  TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+  TF_VAR_project_number: ${{ vars.GCP_PROJECT_NUMBER }}
+
+jobs:
+  api:
+    name: API build & test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore RideShare.slnx
+      - run: dotnet build RideShare.slnx --no-restore -c Release
+      - run: dotnet test RideShare.slnx --no-build -c Release
+
+  web:
+    name: Web typecheck & build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/web/package-lock.json
+      - run: npm ci
+      - run: cp .env.example .env.local
+      - run: npm run build
+
+  function:
+    name: Function tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: functions/ticket
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: functions/ticket/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # scan the whole history, not just the last commit
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  terraform:
+    name: Terraform fmt, validate & plan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Format check
+        run: terraform fmt -check -recursive -diff infra
+
+      - name: Validate every stack
+        run: |
+          for dir in infra/bootstrap/azure infra/bootstrap/gcp infra/identity infra/azure infra/gcp; do
+            echo "::group::$dir"
+            terraform -chdir=$dir init -backend=false -input=false
+            terraform -chdir=$dir validate
+            echo "::endgroup::"
+          done
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+
+      - name: Plan Azure
+        working-directory: infra/azure
+        run: |
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          terraform init -input=false \
+            -backend-config="resource_group_name=${{ vars.TFSTATE_RESOURCE_GROUP }}" \
+            -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE }}"
+          # Plan with the image currently deployed from main, so only infra changes show up.
+          terraform plan -input=false -lock=false -no-color \
+            -var "api_image=ghcr.io/${owner}/rideshare-api:${{ github.event.pull_request.base.sha }}" \
+            | tee ../../plan-azure.txt
+
+      - name: Plan Google Cloud
+        working-directory: infra/gcp
+        run: |
+          terraform init -input=false -backend-config="bucket=${{ vars.GCP_TFSTATE_BUCKET }}"
+          terraform plan -input=false -lock=false -no-color | tee ../../plan-gcp.txt
+
+      - name: Comment plan on the PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const section = (title, file) => {
+              let text = fs.readFileSync(file, 'utf8');
+              if (text.length > 30000) text = text.slice(-30000);
+              const summary = (text.match(/Plan: .*|No changes\..*/) || ['(see log)'])[0];
+              return `<details><summary><b>${title}</b>: ${summary}</summary>\n\n\`\`\`hcl\n${text}\n\`\`\`\n</details>`;
+            };
+            const body = `### Terraform plan\n\n${section('Azure', 'plan-azure.txt')}\n\n${section('Google Cloud', 'plan-gcp.txt')}`;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });

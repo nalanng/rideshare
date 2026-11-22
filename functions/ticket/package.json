@@ -1,0 +1,22 @@
+{
+  "name": "rideshare-ticket",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud Run function: creates a PDF ticket when a booking message arrives on Pub/Sub",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "functions-framework --target=generateTicket --signature-type=cloudevent",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^5.0.5",
+    "@google-cloud/storage": "^9.0.0",
+    "dejavu-fonts-ttf": "^2.37.3",
+    "google-auth-library": "^11.3.4",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4"
+  }
+}

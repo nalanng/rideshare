@@ -1,0 +1,24 @@
+{
+  "_comment": "Copy to appsettings.Development.json (git-ignored). No secrets here: the connection string still comes from Key Vault via `az login`.",
+  "AzureAd": {
+    "TenantId": "<tenant-id>",
+    "ClientId": "<api-client-id>"
+  },
+  "KeyVault": {
+    "Uri": "https://<vault-name>.vault.azure.net/"
+  },
+  "Gcp": {
+    "Mode": "ApplicationDefault",
+    "ProjectId": "<project-id>",
+    "TicketsBucket": "<project-id>-rideshare-tickets",
+    "BookingTopic": "rideshare-bookings",
+    "ApiServiceAccountEmail": "rideshare-api@<project-id>.iam.gserviceaccount.com"
+  },
+  "Callback": {
+    "Audience": "http://localhost:5080",
+    "FunctionServiceAccountEmail": "rideshare-ticket@<project-id>.iam.gserviceaccount.com"
+  },
+  "Cors": {
+    "AllowedOrigins": [ "http://localhost:5173" ]
+  }
+}

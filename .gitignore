@@ -1,0 +1,41 @@
+# Terraform
+**/.terraform/*
+.terraform.lock.hcl.bak
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfplan
+infra/gcp/.build/
+
+# .NET
+bin/
+obj/
+*.user
+appsettings.Development.json
+appsettings.Local.json
+
+# Node
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Credentials that must never be committed
+*.pem
+*.pfx
+*-key.json
+credentials.json
+gha-creds-*.json
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

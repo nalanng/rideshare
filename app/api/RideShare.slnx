@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RideShare.Api/RideShare.Api.csproj" />
+  <Project Path="RideShare.Api.Tests/RideShare.Api.Tests.csproj" />
+</Solution>

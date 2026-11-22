@@ -1,0 +1,6 @@
+project_id         = "rideshare-123456"
+github_repository  = "your-github-user/rideshare"
+billing_account_id = "XXXXXX-XXXXXX-XXXXXX"
+budget_currency    = "USD"
+azure_tenant_id           = "00000000-0000-0000-0000-000000000000"
+azure_federation_audience = "api://00000000-0000-0000-0000-000000000000"

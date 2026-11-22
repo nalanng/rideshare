@@ -1,0 +1,2 @@
+tfstate_resource_group  = "rideshare-tfstate-rg"
+tfstate_storage_account = "ridesharetfxxxxxx"
