@@ -181,6 +181,10 @@ infra/
    terraform init && terraform apply
    terraform output github_variables
    ```
+   Newer GitHub repositories put immutable IDs in the OIDC subject
+   (`repo:owner@<id>/name@<id>:…`). Set `github_oidc_subject_prefix` to the output of
+   `gh api repos/OWNER/REPO/actions/oidc/customization/sub --jq .sub_claim_prefix`,
+   otherwise Azure login fails with `AADSTS700213: No matching federated identity record`.
 3. **Entra ID app registrations**, first pass:
    ```bash
    cd infra/identity

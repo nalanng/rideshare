@@ -87,7 +87,7 @@ resource "azuread_application_federated_identity_credential" "pull_request" {
   display_name   = "github-pull-request"
   audiences      = ["api://AzureADTokenExchange"]
   issuer         = "https://token.actions.githubusercontent.com"
-  subject        = "repo:${var.github_repository}:pull_request"
+  subject        = "${local.github_sub_prefix}:pull_request"
 }
 
 resource "azuread_application_federated_identity_credential" "main" {
@@ -95,7 +95,7 @@ resource "azuread_application_federated_identity_credential" "main" {
   display_name   = "github-main"
   audiences      = ["api://AzureADTokenExchange"]
   issuer         = "https://token.actions.githubusercontent.com"
-  subject        = "repo:${var.github_repository}:ref:refs/heads/main"
+  subject        = "${local.github_sub_prefix}:ref:refs/heads/main"
 }
 
 resource "azuread_application_federated_identity_credential" "destroy" {
@@ -103,7 +103,7 @@ resource "azuread_application_federated_identity_credential" "destroy" {
   display_name   = "github-environment-destroy"
   audiences      = ["api://AzureADTokenExchange"]
   issuer         = "https://token.actions.githubusercontent.com"
-  subject        = "repo:${var.github_repository}:environment:destroy"
+  subject        = "${local.github_sub_prefix}:environment:destroy"
 }
 
 # Contributor to create resources; RBAC Administrator because the app stack
@@ -158,5 +158,7 @@ resource "azurerm_consumption_budget_subscription" "monthly" {
 }
 
 locals {
+  github_sub_prefix = var.github_oidc_subject_prefix != "" ? var.github_oidc_subject_prefix : "repo:${var.github_repository}"
+
   tags = { project = var.prefix, environment = "shared", owner = var.alert_email, managed-by = "terraform" }
 }
