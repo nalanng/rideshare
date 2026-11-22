@@ -17,6 +17,9 @@ terraform {
 provider "azurerm" {
   features {}
   subscription_id = var.subscription_id
+  # The state account has shared keys disabled, so the provider must use
+  # Entra ID for data-plane reads (queue/blob service properties).
+  storage_use_azuread = true
 }
 
 provider "azuread" {}

@@ -38,21 +38,23 @@ variable "owner" {
   default = "student"
 }
 
+# West Europe rejects new subscriptions ("region is currently not accepting new
+# customers"), so the stack runs in Sweden Central.
 variable "location" {
   type    = string
-  default = "westeurope"
+  default = "swedencentral"
 }
 
 variable "static_web_app_location" {
   type        = string
-  default     = "westeurope"
-  description = "Static Web Apps is only offered in a few regions."
+  default     = "eastus2"
+  description = "Static Web Apps is only offered in westus2, centralus, eastus2, westeurope and eastasia; content is served globally either way."
 }
 
 variable "sql_location" {
   type        = string
-  default     = "westeurope"
-  description = "Change if the free offer or your student subscription is not allowed in this region."
+  default     = "swedencentral"
+  description = "Change if the free offer or your subscription is not allowed in this region."
 }
 
 variable "developer_ip" {

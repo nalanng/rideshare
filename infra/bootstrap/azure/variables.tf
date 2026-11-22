@@ -20,7 +20,7 @@ variable "prefix" {
 
 variable "location" {
   type    = string
-  default = "westeurope"
+  default = "swedencentral" # West Europe rejects new subscriptions
 }
 
 variable "create_budget" {
