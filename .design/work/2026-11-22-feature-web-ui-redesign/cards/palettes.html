@@ -1,0 +1,186 @@
+<!-- @dsCard group="Foundations" name="Colour palettes" subtitle="7 primary palettes, AA-checked, same sample UI" viewport="1280x2100" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Colour palettes</title>
+<style>
+  :root {
+    --ds-color-surface: #ffffff; --ds-color-border: #e3e6eb; --ds-color-text: #16191f; --ds-color-text-muted: #5d6470;
+    --ds-color-success: #177245; --ds-color-success-subtle: #e6f4ec; --ds-color-danger: #b42318; --ds-color-on-primary: #ffffff;
+    --ds-space-xs: 4px; --ds-space-sm: 8px; --ds-space-md: 12px; --ds-space-lg: 16px; --ds-space-xl: 24px;
+    --ds-radius-sm: 8px; --ds-radius-md: 12px; --ds-radius-lg: 16px; --ds-radius-full: 999px;
+    --ds-type-xs: 12px; --ds-type-sm: 14px; --ds-type-md: 16px; --ds-type-lg: 20px; --ds-weight-bold: 600;
+    --ds-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e4e7eb; font-family: var(--ds-font-body); color: var(--ds-color-text); }
+  .ds-card { width: 1280px; margin: 0 auto; padding: var(--ds-space-xl); display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-xl); }
+  .intro { grid-column: 1 / -1; font-size: var(--ds-type-sm); color: #3d4450; }
+  .intro b { color: var(--ds-color-text); }
+  .pal { background: var(--bg); border-radius: var(--ds-radius-lg); padding: var(--ds-space-xl); border: 1px solid var(--ds-color-border); }
+  .pal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--ds-space-lg); }
+  .pal-head h2 { margin: 0; font-size: var(--ds-type-lg); color: var(--p); }
+  .pal-head p { margin: var(--ds-space-xs) 0 0; font-size: var(--ds-type-sm); color: var(--ds-color-text-muted); line-height: 1.4; }
+  .aa { font-size: var(--ds-type-xs); font-weight: var(--ds-weight-bold); background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); padding: var(--ds-space-xs) var(--ds-space-sm); border-radius: var(--ds-radius-full); white-space: nowrap; }
+  .sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--ds-space-sm); margin: var(--ds-space-lg) 0; }
+  .sw div { font-size: var(--ds-type-xs); }
+  .sw i { display: block; height: 44px; border-radius: var(--ds-radius-sm); border: 1px solid var(--ds-color-border); margin-bottom: var(--ds-space-xs); }
+  .sw b { display: block; } .sw code { color: var(--ds-color-text-muted); }
+  .demo { display: flex; flex-direction: column; gap: var(--ds-space-md); }
+  .nav { display: flex; gap: var(--ds-space-xs); background: var(--ds-color-surface); padding: var(--ds-space-xs); border-radius: var(--ds-radius-full); align-self: flex-start; border: 1px solid var(--ds-color-border); }
+  .nav a { font-size: var(--ds-type-xs); font-weight: var(--ds-weight-bold); color: var(--ds-color-text-muted); padding: 6px var(--ds-space-md); border-radius: var(--ds-radius-full); }
+  .nav a.on { background: var(--p); color: var(--ds-color-on-primary); }
+  .trip { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); padding: var(--ds-space-md) var(--ds-space-lg); display: grid; grid-template-columns: 70px 1fr auto; gap: var(--ds-space-lg); align-items: center; }
+  .time { border-right: 1px solid var(--ds-color-border); }
+  .time b { display: block; font-size: var(--ds-type-md); } .time span { font-size: var(--ds-type-xs); color: var(--ds-color-text-muted); white-space: nowrap; }
+  .route { font-weight: var(--ds-weight-bold); font-size: var(--ds-type-sm); display: flex; align-items: center; gap: var(--ds-space-xs); white-space: nowrap; }
+  .line { display: inline-block; width: 28px; height: 2px; background: var(--ds-color-border); position: relative; margin: 0 var(--ds-space-xs); }
+  .line::before, .line::after { content: ""; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--p); background: var(--ds-color-surface); box-sizing: border-box; }
+  .line::before { left: -4px; } .line::after { right: -4px; background: var(--p); }
+  .meta { font-size: var(--ds-type-xs); color: var(--ds-color-text-muted); margin-top: var(--ds-space-xs); display: flex; align-items: center; gap: var(--ds-space-xs); }
+  .av { width: 20px; height: 20px; border-radius: 50%; background: var(--ps); color: var(--p); font-size: 9px; font-weight: 700; display: inline-grid; place-items: center; }
+  .dots { display: inline-flex; gap: 2px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--p); } .dots i.t { background: var(--ds-color-border); }
+  .side { display: flex; align-items: center; gap: var(--ds-space-md); }
+  .price { font-weight: var(--ds-weight-bold); font-size: var(--ds-type-md); white-space: nowrap; } .price small { font-weight: 400; font-size: var(--ds-type-xs); color: var(--ds-color-text-muted); }
+  .btn { font: inherit; font-size: var(--ds-type-sm); font-weight: var(--ds-weight-bold); background: var(--p); color: var(--ds-color-on-primary); border: 0; border-radius: var(--ds-radius-sm); padding: 0 var(--ds-space-lg); min-height: 36px; white-space: nowrap; }
+  .btn.sm { font-size: var(--ds-type-xs); min-height: 30px; padding: 0 var(--ds-space-md); background: var(--ph); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-sm); font-size: var(--ds-type-xs); }
+  .badge { font-weight: var(--ds-weight-bold); padding: var(--ds-space-xs) var(--ds-space-sm); border-radius: var(--ds-radius-full); }
+  .badge.ok { background: var(--ds-color-success-subtle); color: var(--ds-color-success); }
+  .badge.pr { background: var(--ps); color: var(--p); }
+  .step { display: inline-flex; align-items: center; gap: var(--ds-space-xs); font-weight: var(--ds-weight-bold); color: var(--ds-color-success); }
+  .step i { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 9px; color: #fff; background: var(--ds-color-success); }
+  .step.a { color: var(--p); } .step.a i { background: transparent; border: 2px solid var(--p); border-top-color: transparent; }
+  .bar { width: 18px; height: 2px; background: var(--ds-color-success); }
+  .link { color: var(--ds-color-danger); font-weight: var(--ds-weight-bold); }
+</style></head>
+<body>
+<div class="ds-card" data-ds-id="foundations-colour-palettes">
+  <p class="intro"><b>Renk paleti seçenekleri.</b> Her palette yalnız vurgu (primary) ailesi değişir; metin, kenarlık, başarı (yeşil) ve iptal (kırmızı) renkleri sabit kalır. Örnek arayüz A düzenindedir ama renkler iki yöne de uygulanabilir. Her vurgu rengi beyaz yazıyla WCAG AA kontrastını geçer (oran sağ üstte). "Download ticket" düğmesi, aynı ailenin üzerine gelince (hover) kullanılan koyu tonunu gösteriyor.</p>
+
+  <section class="ds-variant pal" data-ds-variant="indigo" style="--p:#4f46e5;--ph:#4338ca;--ps:#eef0ff;--bg:#f6f6fb">
+    <div class="pal-head"><div><h2>Indigo</h2><p>Modern, teknolojik; dijital ürünlerde yaygın.</p></div><span class="aa">AA · 6.3:1</span></div>
+    <div class="sw">
+      <div><i style="background:var(--p)"></i><b>Primary</b><code>#4f46e5</code></div>
+      <div><i style="background:var(--ph)"></i><b>Hover</b><code>#4338ca</code></div>
+      <div><i style="background:var(--ps)"></i><b>Subtle</b><code>#eef0ff</code></div>
+      <div><i style="background:var(--bg)"></i><b>Background</b><code>#f6f6fb</code></div>
+    </div>
+    <div class="demo">
+      <div class="nav"><a class="on">Find a ride</a><a>Offer a ride</a><a>My bookings</a></div>
+      <div class="trip">
+        <div class="time"><b>08:00</b><span>Tue 25 Nov</span></div>
+        <div class="mid"><div class="route">Konyaaltı <span class="line"></span> Campus main gate</div><div class="meta"><span class="av">EY</span>Elif Yılmaz · <span class="dots"><i></i><i></i><i class="t"></i></span> 2 of 3 left</div></div>
+        <div class="side"><div class="price">₺25 <small>/ seat</small></div><button class="btn">Book</button></div>
+      </div>
+      <div class="row"><span class="badge ok">✓ Booked</span><span class="badge pr">Your trip</span><span class="step"><i class="d">✓</i>Booked</span><span class="bar"></span><span class="step a"><i></i>Creating ticket…</span><button class="btn sm">⤓ Download ticket</button><span class="link">Cancel booking</span></div>
+    </div>
+  </section>
+  <section class="ds-variant pal" data-ds-variant="violet" style="--p:#6d28d9;--ph:#5b21b6;--ps:#f3effe;--bg:#f7f6fb">
+    <div class="pal-head"><div><h2>Violet</h2><p>Canlı ve genç; kampüs uygulamasına enerji katar.</p></div><span class="aa">AA · 7.1:1</span></div>
+    <div class="sw">
+      <div><i style="background:var(--p)"></i><b>Primary</b><code>#6d28d9</code></div>
+      <div><i style="background:var(--ph)"></i><b>Hover</b><code>#5b21b6</code></div>
+      <div><i style="background:var(--ps)"></i><b>Subtle</b><code>#f3effe</code></div>
+      <div><i style="background:var(--bg)"></i><b>Background</b><code>#f7f6fb</code></div>
+    </div>
+    <div class="demo">
+      <div class="nav"><a class="on">Find a ride</a><a>Offer a ride</a><a>My bookings</a></div>
+      <div class="trip">
+        <div class="time"><b>08:00</b><span>Tue 25 Nov</span></div>
+        <div class="mid"><div class="route">Konyaaltı <span class="line"></span> Campus main gate</div><div class="meta"><span class="av">EY</span>Elif Yılmaz · <span class="dots"><i></i><i></i><i class="t"></i></span> 2 of 3 left</div></div>
+        <div class="side"><div class="price">₺25 <small>/ seat</small></div><button class="btn">Book</button></div>
+      </div>
+      <div class="row"><span class="badge ok">✓ Booked</span><span class="badge pr">Your trip</span><span class="step"><i class="d">✓</i>Booked</span><span class="bar"></span><span class="step a"><i></i>Creating ticket…</span><button class="btn sm">⤓ Download ticket</button><span class="link">Cancel booking</span></div>
+    </div>
+  </section>
+  <section class="ds-variant pal" data-ds-variant="emerald" style="--p:#047857;--ph:#065f46;--ps:#e6f5ef;--bg:#f4f7f5">
+    <div class="pal-head"><div><h2>Emerald</h2><p>Yeşil = paylaşım, çevre dostu yolculuk. (Başarı yeşiline yakın; "Booked/Ready" etiketleri tonla ayrışır.)</p></div><span class="aa">AA · 5.5:1</span></div>
+    <div class="sw">
+      <div><i style="background:var(--p)"></i><b>Primary</b><code>#047857</code></div>
+      <div><i style="background:var(--ph)"></i><b>Hover</b><code>#065f46</code></div>
+      <div><i style="background:var(--ps)"></i><b>Subtle</b><code>#e6f5ef</code></div>
+      <div><i style="background:var(--bg)"></i><b>Background</b><code>#f4f7f5</code></div>
+    </div>
+    <div class="demo">
+      <div class="nav"><a class="on">Find a ride</a><a>Offer a ride</a><a>My bookings</a></div>
+      <div class="trip">
+        <div class="time"><b>08:00</b><span>Tue 25 Nov</span></div>
+        <div class="mid"><div class="route">Konyaaltı <span class="line"></span> Campus main gate</div><div class="meta"><span class="av">EY</span>Elif Yılmaz · <span class="dots"><i></i><i></i><i class="t"></i></span> 2 of 3 left</div></div>
+        <div class="side"><div class="price">₺25 <small>/ seat</small></div><button class="btn">Book</button></div>
+      </div>
+      <div class="row"><span class="badge ok">✓ Booked</span><span class="badge pr">Your trip</span><span class="step"><i class="d">✓</i>Booked</span><span class="bar"></span><span class="step a"><i></i>Creating ticket…</span><button class="btn sm">⤓ Download ticket</button><span class="link">Cancel booking</span></div>
+    </div>
+  </section>
+  <section class="ds-variant pal" data-ds-variant="ocean" style="--p:#0369a1;--ph:#075985;--ps:#e6f2fa;--bg:#f4f7f9">
+    <div class="pal-head"><div><h2>Ocean</h2><p>Akdeniz mavisi; güven veren, sakin.</p></div><span class="aa">AA · 5.9:1</span></div>
+    <div class="sw">
+      <div><i style="background:var(--p)"></i><b>Primary</b><code>#0369a1</code></div>
+      <div><i style="background:var(--ph)"></i><b>Hover</b><code>#075985</code></div>
+      <div><i style="background:var(--ps)"></i><b>Subtle</b><code>#e6f2fa</code></div>
+      <div><i style="background:var(--bg)"></i><b>Background</b><code>#f4f7f9</code></div>
+    </div>
+    <div class="demo">
+      <div class="nav"><a class="on">Find a ride</a><a>Offer a ride</a><a>My bookings</a></div>
+      <div class="trip">
+        <div class="time"><b>08:00</b><span>Tue 25 Nov</span></div>
+        <div class="mid"><div class="route">Konyaaltı <span class="line"></span> Campus main gate</div><div class="meta"><span class="av">EY</span>Elif Yılmaz · <span class="dots"><i></i><i></i><i class="t"></i></span> 2 of 3 left</div></div>
+        <div class="side"><div class="price">₺25 <small>/ seat</small></div><button class="btn">Book</button></div>
+      </div>
+      <div class="row"><span class="badge ok">✓ Booked</span><span class="badge pr">Your trip</span><span class="step"><i class="d">✓</i>Booked</span><span class="bar"></span><span class="step a"><i></i>Creating ticket…</span><button class="btn sm">⤓ Download ticket</button><span class="link">Cancel booking</span></div>
+    </div>
+  </section>
+  <section class="ds-variant pal" data-ds-variant="terracotta" style="--p:#c2410c;--ph:#9a3412;--ps:#fdefe7;--bg:#faf7f5">
+    <div class="pal-head"><div><h2>Terracotta</h2><p>Sıcak, toprak tonu; sıra dışı ve samimi. (İptal kırmızısına yakın; iptal düğmeleri yalnız yazı olarak kalır.)</p></div><span class="aa">AA · 5.2:1</span></div>
+    <div class="sw">
+      <div><i style="background:var(--p)"></i><b>Primary</b><code>#c2410c</code></div>
+      <div><i style="background:var(--ph)"></i><b>Hover</b><code>#9a3412</code></div>
+      <div><i style="background:var(--ps)"></i><b>Subtle</b><code>#fdefe7</code></div>
+      <div><i style="background:var(--bg)"></i><b>Background</b><code>#faf7f5</code></div>
+    </div>
+    <div class="demo">
+      <div class="nav"><a class="on">Find a ride</a><a>Offer a ride</a><a>My bookings</a></div>
+      <div class="trip">
+        <div class="time"><b>08:00</b><span>Tue 25 Nov</span></div>
+        <div class="mid"><div class="route">Konyaaltı <span class="line"></span> Campus main gate</div><div class="meta"><span class="av">EY</span>Elif Yılmaz · <span class="dots"><i></i><i></i><i class="t"></i></span> 2 of 3 left</div></div>
+        <div class="side"><div class="price">₺25 <small>/ seat</small></div><button class="btn">Book</button></div>
+      </div>
+      <div class="row"><span class="badge ok">✓ Booked</span><span class="badge pr">Your trip</span><span class="step"><i class="d">✓</i>Booked</span><span class="bar"></span><span class="step a"><i></i>Creating ticket…</span><button class="btn sm">⤓ Download ticket</button><span class="link">Cancel booking</span></div>
+    </div>
+  </section>
+  <section class="ds-variant pal" data-ds-variant="midnight" style="--p:#1e3a5f;--ph:#152b47;--ps:#e8eef5;--bg:#f5f6f8">
+    <div class="pal-head"><div><h2>Midnight</h2><p>Koyu lacivert; ciddi, kurumsal, çok yüksek kontrast.</p></div><span class="aa">AA · 11.5:1</span></div>
+    <div class="sw">
+      <div><i style="background:var(--p)"></i><b>Primary</b><code>#1e3a5f</code></div>
+      <div><i style="background:var(--ph)"></i><b>Hover</b><code>#152b47</code></div>
+      <div><i style="background:var(--ps)"></i><b>Subtle</b><code>#e8eef5</code></div>
+      <div><i style="background:var(--bg)"></i><b>Background</b><code>#f5f6f8</code></div>
+    </div>
+    <div class="demo">
+      <div class="nav"><a class="on">Find a ride</a><a>Offer a ride</a><a>My bookings</a></div>
+      <div class="trip">
+        <div class="time"><b>08:00</b><span>Tue 25 Nov</span></div>
+        <div class="mid"><div class="route">Konyaaltı <span class="line"></span> Campus main gate</div><div class="meta"><span class="av">EY</span>Elif Yılmaz · <span class="dots"><i></i><i></i><i class="t"></i></span> 2 of 3 left</div></div>
+        <div class="side"><div class="price">₺25 <small>/ seat</small></div><button class="btn">Book</button></div>
+      </div>
+      <div class="row"><span class="badge ok">✓ Booked</span><span class="badge pr">Your trip</span><span class="step"><i class="d">✓</i>Booked</span><span class="bar"></span><span class="step a"><i></i>Creating ticket…</span><button class="btn sm">⤓ Download ticket</button><span class="link">Cancel booking</span></div>
+    </div>
+  </section>
+  <section class="ds-variant pal" data-ds-variant="plum" style="--p:#9d174d;--ph:#831843;--ps:#fceaf2;--bg:#faf6f8">
+    <div class="pal-head"><div><h2>Plum</h2><p>Mürdüm; zarif ve farklı, akılda kalıcı.</p></div><span class="aa">AA · 7.9:1</span></div>
+    <div class="sw">
+      <div><i style="background:var(--p)"></i><b>Primary</b><code>#9d174d</code></div>
+      <div><i style="background:var(--ph)"></i><b>Hover</b><code>#831843</code></div>
+      <div><i style="background:var(--ps)"></i><b>Subtle</b><code>#fceaf2</code></div>
+      <div><i style="background:var(--bg)"></i><b>Background</b><code>#faf6f8</code></div>
+    </div>
+    <div class="demo">
+      <div class="nav"><a class="on">Find a ride</a><a>Offer a ride</a><a>My bookings</a></div>
+      <div class="trip">
+        <div class="time"><b>08:00</b><span>Tue 25 Nov</span></div>
+        <div class="mid"><div class="route">Konyaaltı <span class="line"></span> Campus main gate</div><div class="meta"><span class="av">EY</span>Elif Yılmaz · <span class="dots"><i></i><i></i><i class="t"></i></span> 2 of 3 left</div></div>
+        <div class="side"><div class="price">₺25 <small>/ seat</small></div><button class="btn">Book</button></div>
+      </div>
+      <div class="row"><span class="badge ok">✓ Booked</span><span class="badge pr">Your trip</span><span class="step"><i class="d">✓</i>Booked</span><span class="bar"></span><span class="step a"><i></i>Creating ticket…</span><button class="btn sm">⤓ Download ticket</button><span class="link">Cancel booking</span></div>
+    </div>
+  </section>
+</div>
+</body></html>

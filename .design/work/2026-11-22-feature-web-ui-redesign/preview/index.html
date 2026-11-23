@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>RideShare UI — tasarım önizlemesi</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 24px; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: light-dark(#f5f5f4, #1c1917); color: light-dark(#1c1917, #e7e5e4); }
+  .wrap { max-width: 1300px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .brief { font-size: 14px; color: light-dark(#57534e, #a8a29e); margin-bottom: 20px; max-width: 820px; line-height: 1.5; }
+  .howto { font-size: 14px; padding: 12px 16px; border-radius: 8px; background: light-dark(#e7e5e4, #292524); margin-bottom: 20px; max-width: 900px; line-height: 1.5; }
+  .howto b { font-weight: 600; }
+  .impact { background: light-dark(#f6f8f7, #232a27); border: 1px solid light-dark(#dde3e0, #3a4440); border-radius: 8px; padding: 12px 16px; margin: 12px 0 28px; font-size: 14px; max-width: 900px; }
+  .impact h2 { font-size: 15px; margin: 0 0 8px; }
+  .impact ul { margin: 0; padding-left: 18px; }
+  .impact li { margin: 6px 0; line-height: 1.45; }
+  .jump { display: flex; gap: 12px; margin-bottom: 24px; }
+  .jump a { font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: light-dark(#fff, #292524); color: inherit; text-decoration: none; border: 1px solid light-dark(#d6d3d1, #44403c); }
+  .alt { margin-bottom: 48px; }
+  .alt-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .alt-note { font-size: 14px; color: light-dark(#57534e, #a8a29e); max-width: 900px; margin-bottom: 12px; line-height: 1.5; }
+  .frame { width: 1280px; border: 1px solid light-dark(#d6d3d1, #44403c); border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+  .frame iframe { width: 100%; border: 0; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>RideShare — web arayüzü yeniden tasarımı</h1>
+  <div class="brief">Ders projesi demosu için tüm ekranların ve akışların profesyonel bir arayüzle yenilenmesi. Arayüz dili İngilizce kalıyor; işlevler ve GA4 olayları aynen korunuyor. Bu aşamada iki <b>yön</b> gösteriliyor (aynı gerçek alanlar, aynı örnek veri): Find a ride, bilet durumlu My bookings ve mobil görünüm. Yön seçildikten sonra kalan ekranlar (karşılama, Offer a ride, My trips, onay penceresi, yükleme/boş/hata durumları) seçilen yönde tamamlanıp ikinci bir önizlemeyle gösterilecek.</div>
+  <div class="howto"><b>Karar:</b> Bir <b>düzen</b> (A ya da B) ve bir <b>renk paleti</b> seç, chat'e yaz (ör. <b>"A + Ocean"</b>). Değişiklik istiyorsan ne istediğini yaz — kart güncellenir, sayfayı yenilemen yeterli. İki yönden parça da karıştırabilirsin (ör. "A'nın düzeni, B'nin bilet kartı"). Onaydan önce koda hiçbir şey yazılmaz.</div>
+  <div class="impact">
+    <h2>Etki analizi</h2>
+    <ul>
+      <li><b>Etkilenen alanlar:</b> <code>app/web/src/styles.css</code> (baştan yazılır: tam token seti), <code>App.tsx</code> (üst bar/menü, karşılama), <code>components/FindRides.tsx</code>, <code>OfferRide.tsx</code>, <code>MyBookings.tsx</code>, <code>MyTrips.tsx</code>, <code>format.ts</code> (yalnız görüntü yardımcıları); yeni küçük parçalar <code>components/ui/</code> (onay penceresi, boş durum, bilet ilerlemesi, avatar).</li>
+      <li><b>Korunacak davranışlar:</b> MSAL giriş/çıkış; açılışta arama; filtreler; koltuk seçimi (en çok 4); "Your trip / Booked / Full" durumları; form doğrulamaları ve yerel saat → UTC; bilet hazırlanırken 3 sn'de bir yenileme; PDF indirme, yeniden deneme, iptal kuralları; tüm GA4 olayları (iptal olayı yalnız onaydan sonra).</li>
+      <li><b>Backend/API ihtiyacı:</b> Yok — gösterilen her alan mevcut uçlardan geliyor. Tek görüntü kararı: fiyatlar "₺" ile gösteriliyor (API'de para birimi alanı yok).</li>
+      <li><b>Yeniden kullanım:</b> <code>api.ts</code>, <code>auth.ts</code>, <code>analytics.ts</code>, <code>config.ts</code>, <code>redirect.ts</code>, <code>main.tsx</code> dokunulmadan kalır.</li>
+    </ul>
+  </div>
+  <div class="jump"><a href="#alt-c">C — Antalya Yellow (yeni)</a><a href="#palettes">Renk paletleri</a><a href="#alt-a">A — Clean</a><a href="#alt-b">B — Boarding pass</a></div>
+
+  <div class="alt" id="alt-c">
+    <div class="alt-label">Alternatif C — Antalya Yellow (senin tasarım sistemin)</div>
+    <div class="alt-note">Akdeniz sarısı #FFC400, lacivert yazı #172B4D, beyaz zemin. Büyük arama alanı ("Where are you going?"), dikey rota çizgili yolculuk kartları, hap biçimli 48 px düğmeler, 12 px köşeli 48 px alanlar, 16 px köşeli kartlar, H1 40 / H2 30 ölçeği. Karşılama sayfası da dahil. Erişilebilirlik için iki ekleme: form alanı kenarı #7F8DA3 (3.4:1) ve aktif menü dolgun sarı + kalın yazı (sarı tek başına beyazda 1.6:1).</div>
+    <div class="frame"><iframe src="../cards/alt-c-antalya-yellow.html" title="Alternatif C" style="height: 3260px"></iframe></div>
+  </div>
+
+  <div class="alt" id="palettes">
+    <div class="alt-label">Renk paleti seçenekleri (yeni)</div>
+    <div class="alt-note">7 palet; her birinde aynı örnek arayüz. Yalnız vurgu rengi ailesi değişir; metin, kenarlık, başarı yeşili ve iptal kırmızısı sabit. Hepsi WCAG AA kontrastını geçer. Seçtiğin palet, seçtiğin düzene (A ya da B) uygulanır — ör. <b>"A düzeni + Ocean"</b>.</div>
+    <div class="frame"><iframe src="../cards/palettes.html" title="Renk paletleri" style="height: 2040px"></iframe></div>
+  </div>
+
+  <div class="alt" id="alt-a">
+    <div class="alt-label">Alternatif A — Clean</div>
+    <div class="alt-note">Üstte sekmeli menü, açık zemin, beyaz kartlar, mavi vurgu. Kartın solunda büyük saat, ortada rota ve sürücü, sağda fiyat ve tek birincil eylem. Bilet durumu üç adımlı ilerleme çizgisi (Booked → Creating ticket → Ready). Mobilde alt sekme çubuğu. Sade, tanıdık bir ürün görünümü; ekranlar arası tutarlılığı kolay.</div>
+    <div class="frame"><iframe src="../cards/alt-a-clean.html" title="Alternatif A" style="height: 2360px"></iframe></div>
+  </div>
+
+  <div class="alt" id="alt-b">
+    <div class="alt-label">Alternatif B — Boarding pass</div>
+    <div class="alt-note">Solda koyu yan menü, teal vurgu; yolculuklar biniş kartı biçiminde: solda nereden–nereye büyük yazı, kesik çizgiyle ayrılmış sağ "koçan"da fiyat ve eylem. Uygulamanın PDF bilet üretmesiyle görsel bağ kurar; demoda daha akılda kalıcı. Mobilde üst koyu bar + alt sekme çubuğu.</div>
+    <div class="frame"><iframe src="../cards/alt-b-boarding-pass.html" title="Alternatif B" style="height: 2460px"></iframe></div>
+  </div>
+</div>
+</body>
+</html>

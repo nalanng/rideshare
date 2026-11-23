@@ -1,0 +1,390 @@
+{
+  "meta": {
+    "project": "RideShare",
+    "tech": "react-vite",
+    "adapterVersion": "web-1",
+    "platforms": [
+      "web"
+    ]
+  },
+  "tokens": {
+    "color.primary": {
+      "value": "#c2410c",
+      "codeRef": "app/web/src/styles.css#--color-primary",
+      "category": "color"
+    },
+    "color.primary-hover": {
+      "value": "#9a3412",
+      "codeRef": "app/web/src/styles.css#--color-primary-hover",
+      "category": "color"
+    },
+    "color.primary-subtle": {
+      "value": "#fdefe7",
+      "codeRef": "app/web/src/styles.css#--color-primary-subtle",
+      "category": "color"
+    },
+    "color.on-primary": {
+      "value": "#ffffff",
+      "codeRef": "app/web/src/styles.css#--color-on-primary",
+      "category": "color"
+    },
+    "color.bg": {
+      "value": "#ffffff",
+      "codeRef": "app/web/src/styles.css#--color-bg",
+      "category": "color"
+    },
+    "color.surface": {
+      "value": "#faf7f5",
+      "codeRef": "app/web/src/styles.css#--color-surface",
+      "category": "color"
+    },
+    "color.text": {
+      "value": "#172b4d",
+      "codeRef": "app/web/src/styles.css#--color-text",
+      "category": "color"
+    },
+    "color.text-muted": {
+      "value": "#5e6b7f",
+      "codeRef": "app/web/src/styles.css#--color-text-muted",
+      "category": "color"
+    },
+    "color.border": {
+      "value": "#e7e2de",
+      "codeRef": "app/web/src/styles.css#--color-border",
+      "category": "color"
+    },
+    "color.border-strong": {
+      "value": "#7f8da3",
+      "codeRef": "app/web/src/styles.css#--color-border-strong",
+      "category": "color"
+    },
+    "color.success": {
+      "value": "#147a3a",
+      "codeRef": "app/web/src/styles.css#--color-success",
+      "category": "color"
+    },
+    "color.success-subtle": {
+      "value": "#edf7f0",
+      "codeRef": "app/web/src/styles.css#--color-success-subtle",
+      "category": "color"
+    },
+    "color.danger": {
+      "value": "#b91c1c",
+      "codeRef": "app/web/src/styles.css#--color-danger",
+      "category": "color"
+    },
+    "color.danger-subtle": {
+      "value": "#fdecec",
+      "codeRef": "app/web/src/styles.css#--color-danger-subtle",
+      "category": "color"
+    },
+    "color.overlay": {
+      "value": "rgb(23 43 77 / 0.45)",
+      "codeRef": "app/web/src/styles.css#--color-overlay",
+      "category": "color"
+    },
+    "space.1": {
+      "value": "4px",
+      "codeRef": "app/web/src/styles.css#--space-1",
+      "category": "spacing"
+    },
+    "space.2": {
+      "value": "8px",
+      "codeRef": "app/web/src/styles.css#--space-2",
+      "category": "spacing"
+    },
+    "space.3": {
+      "value": "12px",
+      "codeRef": "app/web/src/styles.css#--space-3",
+      "category": "spacing"
+    },
+    "space.4": {
+      "value": "16px",
+      "codeRef": "app/web/src/styles.css#--space-4",
+      "category": "spacing"
+    },
+    "space.6": {
+      "value": "24px",
+      "codeRef": "app/web/src/styles.css#--space-6",
+      "category": "spacing"
+    },
+    "space.8": {
+      "value": "32px",
+      "codeRef": "app/web/src/styles.css#--space-8",
+      "category": "spacing"
+    },
+    "space.12": {
+      "value": "48px",
+      "codeRef": "app/web/src/styles.css#--space-12",
+      "category": "spacing"
+    },
+    "space.16": {
+      "value": "64px",
+      "codeRef": "app/web/src/styles.css#--space-16",
+      "category": "spacing"
+    },
+    "radius.field": {
+      "value": "12px",
+      "codeRef": "app/web/src/styles.css#--radius-field",
+      "category": "radius"
+    },
+    "radius.card": {
+      "value": "16px",
+      "codeRef": "app/web/src/styles.css#--radius-card",
+      "category": "radius"
+    },
+    "radius.full": {
+      "value": "999px",
+      "codeRef": "app/web/src/styles.css#--radius-full",
+      "category": "radius"
+    },
+    "shadow.soft": {
+      "value": "0 2px 12px rgb(23 43 77 / 0.08)",
+      "codeRef": "app/web/src/styles.css#--shadow-soft",
+      "category": "shadow"
+    },
+    "shadow.dialog": {
+      "value": "0 16px 48px rgb(23 43 77 / 0.2)",
+      "codeRef": "app/web/src/styles.css#--shadow-dialog",
+      "category": "shadow"
+    },
+    "font.sans": {
+      "value": "'GT Eesti', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif",
+      "codeRef": "app/web/src/styles.css#--font-sans",
+      "category": "typography"
+    },
+    "text.h1": {
+      "value": "40px",
+      "codeRef": "app/web/src/styles.css#--text-h1",
+      "category": "typography"
+    },
+    "text.h2": {
+      "value": "30px",
+      "codeRef": "app/web/src/styles.css#--text-h2",
+      "category": "typography"
+    },
+    "text.h3": {
+      "value": "24px",
+      "codeRef": "app/web/src/styles.css#--text-h3",
+      "category": "typography"
+    },
+    "text.h4": {
+      "value": "20px",
+      "codeRef": "app/web/src/styles.css#--text-h4",
+      "category": "typography"
+    },
+    "text.body": {
+      "value": "16px",
+      "codeRef": "app/web/src/styles.css#--text-body",
+      "category": "typography"
+    },
+    "text.small": {
+      "value": "14px",
+      "codeRef": "app/web/src/styles.css#--text-small",
+      "category": "typography"
+    },
+    "text.caption": {
+      "value": "12px",
+      "codeRef": "app/web/src/styles.css#--text-caption",
+      "category": "typography"
+    },
+    "weight.regular": {
+      "value": "400",
+      "codeRef": "app/web/src/styles.css#--weight-regular",
+      "category": "typography"
+    },
+    "weight.semibold": {
+      "value": "600",
+      "codeRef": "app/web/src/styles.css#--weight-semibold",
+      "category": "typography"
+    },
+    "weight.bold": {
+      "value": "700",
+      "codeRef": "app/web/src/styles.css#--weight-bold",
+      "category": "typography"
+    },
+    "control.height": {
+      "value": "48px",
+      "codeRef": "app/web/src/styles.css#--control-height",
+      "category": "other"
+    },
+    "control.height.compact": {
+      "value": "44px",
+      "codeRef": "app/web/src/styles.css#--control-height-compact",
+      "category": "other"
+    },
+    "avatar.size": {
+      "value": "36px",
+      "codeRef": "app/web/src/styles.css#--avatar-size",
+      "category": "other"
+    },
+    "icon.circle": {
+      "value": "48px",
+      "codeRef": "app/web/src/styles.css#--icon-circle",
+      "category": "other"
+    },
+    "content.width": {
+      "value": "1200px",
+      "codeRef": "app/web/src/styles.css#--content-width",
+      "category": "other"
+    },
+    "tabbar.height": {
+      "value": "72px",
+      "codeRef": "app/web/src/styles.css#--tabbar-height",
+      "category": "other"
+    },
+    "transition": {
+      "value": "150ms ease",
+      "codeRef": "app/web/src/styles.css#--transition",
+      "category": "motion"
+    }
+  },
+  "components": [
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "group": "Components",
+      "cardPath": "screens/rideshare-layout.html",
+      "codeRef": {
+        "file": "app/web/src/components/ui/Avatar.tsx",
+        "export": "Avatar"
+      },
+      "contentHash": "1e7a34e76f214465",
+      "work": "2026-11-22-feature-web-ui-redesign",
+      "status": "synced"
+    },
+    {
+      "id": "route",
+      "name": "Route timeline",
+      "group": "Components",
+      "cardPath": "screens/rideshare-layout.html",
+      "codeRef": {
+        "file": "app/web/src/components/ui/Route.tsx",
+        "export": "Route"
+      },
+      "contentHash": "0d7207d901e42bb7",
+      "work": "2026-11-22-feature-web-ui-redesign",
+      "status": "synced"
+    },
+    {
+      "id": "ticket-progress",
+      "name": "Ticket progress",
+      "group": "Components",
+      "cardPath": "screens/rideshare-layout.html",
+      "codeRef": {
+        "file": "app/web/src/components/ui/TicketProgress.tsx",
+        "export": "TicketProgress"
+      },
+      "variants": [
+        "pending",
+        "ready",
+        "failed"
+      ],
+      "contentHash": "7b895c06511fe8c5",
+      "work": "2026-11-22-feature-web-ui-redesign",
+      "status": "synced"
+    },
+    {
+      "id": "confirm-dialog",
+      "name": "Confirm dialog",
+      "group": "Components",
+      "cardPath": "screens/rideshare-layout.html",
+      "codeRef": {
+        "file": "app/web/src/components/ui/ConfirmDialog.tsx",
+        "export": "ConfirmDialog"
+      },
+      "states": [
+        "open",
+        "busy"
+      ],
+      "contentHash": "a704fbaa51b4b735",
+      "work": "2026-11-22-feature-web-ui-redesign",
+      "status": "synced"
+    },
+    {
+      "id": "states",
+      "name": "Empty / error / loading",
+      "group": "Components",
+      "cardPath": "screens/rideshare-layout.html",
+      "codeRef": {
+        "file": "app/web/src/components/ui/States.tsx",
+        "export": "EmptyState"
+      },
+      "variants": [
+        "empty",
+        "error",
+        "loading"
+      ],
+      "contentHash": "9cfcd17548a51305",
+      "work": "2026-11-22-feature-web-ui-redesign",
+      "status": "synced"
+    }
+  ],
+  "screens": [
+    {
+      "id": "landing",
+      "name": "Landing",
+      "group": "Screens",
+      "cardPath": "screens/rideshare-layout.html",
+      "codeRef": {
+        "file": "app/web/src/App.tsx"
+      },
+      "contentHash": "f937e95b2ac7e2ff",
+      "work": "2026-11-22-feature-web-ui-redesign",
+      "status": "synced",
+      "notes": "Layout from proposal C (Antalya design system); colours from foundations/palettes.html#terracotta. Implementation screenshots: work/2026-11-22-feature-web-ui-redesign/evidence/"
+    },
+    {
+      "id": "find-a-ride",
+      "name": "Find a ride",
+      "group": "Screens",
+      "cardPath": "screens/rideshare-layout.html",
+      "codeRef": {
+        "file": "app/web/src/components/FindRides.tsx"
+      },
+      "contentHash": "5882d1999d71bed1",
+      "work": "2026-11-22-feature-web-ui-redesign",
+      "status": "synced",
+      "notes": "Layout from proposal C (Antalya design system); colours from foundations/palettes.html#terracotta. Implementation screenshots: work/2026-11-22-feature-web-ui-redesign/evidence/"
+    },
+    {
+      "id": "offer-a-ride",
+      "name": "Offer a ride",
+      "group": "Screens",
+      "cardPath": "screens/rideshare-layout.html",
+      "codeRef": {
+        "file": "app/web/src/components/OfferRide.tsx"
+      },
+      "contentHash": "21c933fa8b3a0ced",
+      "work": "2026-11-22-feature-web-ui-redesign",
+      "status": "synced",
+      "notes": "Layout from proposal C (Antalya design system); colours from foundations/palettes.html#terracotta. Implementation screenshots: work/2026-11-22-feature-web-ui-redesign/evidence/"
+    },
+    {
+      "id": "my-bookings",
+      "name": "My bookings",
+      "group": "Screens",
+      "cardPath": "screens/rideshare-layout.html",
+      "codeRef": {
+        "file": "app/web/src/components/MyBookings.tsx"
+      },
+      "contentHash": "c4150a82dbaca6b9",
+      "work": "2026-11-22-feature-web-ui-redesign",
+      "status": "synced",
+      "notes": "Layout from proposal C (Antalya design system); colours from foundations/palettes.html#terracotta. Implementation screenshots: work/2026-11-22-feature-web-ui-redesign/evidence/"
+    },
+    {
+      "id": "my-trips",
+      "name": "My trips",
+      "group": "Screens",
+      "cardPath": "screens/rideshare-layout.html",
+      "codeRef": {
+        "file": "app/web/src/components/MyTrips.tsx"
+      },
+      "contentHash": "51499ee25d1b6e39",
+      "work": "2026-11-22-feature-web-ui-redesign",
+      "status": "synced",
+      "notes": "Layout from proposal C (Antalya design system); colours from foundations/palettes.html#terracotta. Implementation screenshots: work/2026-11-22-feature-web-ui-redesign/evidence/"
+    }
+  ]
+}

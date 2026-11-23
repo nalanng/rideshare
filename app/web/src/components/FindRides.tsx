@@ -1,9 +1,13 @@
+import { Calendar, Check, MapPin, MessageCircle, Search } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { trackEvent } from '../analytics';
 import { api, type Trip } from '../api';
-import { dayRange, formatDeparture, formatPrice } from '../format';
+import { dayRange, formatPrice, plural } from '../format';
+import { Avatar } from './ui/Avatar';
+import { Route } from './ui/Route';
+import { EmptyState, ErrorNotice, LoadingCards } from './ui/States';
 
-export function FindRides({ onBooked }: { onBooked: () => void }) {
+export function FindRides({ onBooked, onOffer }: { onBooked: () => void; onOffer: () => void }) {
   const [origin, setOrigin] = useState('');
   const [destination, setDestination] = useState('');
   const [day, setDay] = useState('');
@@ -31,21 +35,64 @@ export function FindRides({ onBooked }: { onBooked: () => void }) {
   };
 
   return (
-    <section>
-      <form className="search" onSubmit={onSubmit}>
-        <input value={origin} onChange={(e) => setOrigin(e.target.value)} placeholder="From" />
-        <input value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="To" />
-        <input type="date" value={day} onChange={(e) => setDay(e.target.value)} />
-        <button type="submit">Search</button>
+    <section aria-labelledby="find-title">
+      <h1 id="find-title" className="page-title">
+        Where are you going?
+      </h1>
+      <p className="page-lead">Rides offered by other students, soonest first.</p>
+
+      <form className="search-panel" onSubmit={onSubmit} role="search">
+        <label className="field">
+          <span className="field-label">Leaving from</span>
+          <span className="input-wrap">
+            <MapPin size={18} aria-hidden="true" />
+            <input value={origin} onChange={(e) => setOrigin(e.target.value)} placeholder="Any place" />
+          </span>
+        </label>
+        <label className="field">
+          <span className="field-label">Going to</span>
+          <span className="input-wrap">
+            <MapPin size={18} aria-hidden="true" />
+            <input value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Any place" />
+          </span>
+        </label>
+        <label className="field">
+          <span className="field-label">Date</span>
+          <span className="input-wrap">
+            <Calendar size={18} aria-hidden="true" />
+            <input type="date" value={day} onChange={(e) => setDay(e.target.value)} />
+          </span>
+        </label>
+        <button type="submit" className="btn btn-primary">
+          <Search size={18} aria-hidden="true" />
+          Search
+        </button>
       </form>
 
-      {error && <p className="error">{error}</p>}
-      {trips === null && !error && <p className="muted">Loading rides… (the database may take a few seconds to wake up)</p>}
-      {trips?.length === 0 && <p className="muted">No rides found. Try another date, or offer one yourself.</p>}
+      {error && <ErrorNotice message={error} onRetry={() => void search()} />}
+      {trips === null && !error && <LoadingCards label="Loading rides… the database may take a few seconds to wake up." />}
+      {trips?.length === 0 && (
+        <EmptyState
+          icon={Search}
+          title="No rides found"
+          text="Try another place or date, or offer a ride yourself."
+          action={{ label: 'Offer a ride', onClick: onOffer }}
+        />
+      )}
 
-      <ul className="cards">
-        {trips?.map((trip) => <TripCard key={trip.id} trip={trip} onBooked={onBooked} />)}
-      </ul>
+      {trips && trips.length > 0 && (
+        <>
+          <div className="results-head">
+            <h2>{plural(trips.length, 'ride')}</h2>
+            <span>Soonest first</span>
+          </div>
+          <ul className="card-grid">
+            {trips.map((trip) => (
+              <TripCard key={trip.id} trip={trip} onBooked={onBooked} />
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }
@@ -55,6 +102,7 @@ function TripCard({ trip, onBooked }: { trip: Trip; onBooked: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const maxSeats = Math.min(4, trip.seatsAvailable);
+  const full = trip.seatsAvailable === 0;
 
   async function book() {
     setBusy(true);
@@ -70,45 +118,72 @@ function TripCard({ trip, onBooked }: { trip: Trip; onBooked: () => void }) {
     }
   }
 
-  return (
-    <li className="card">
-      <div className="route">
-        {trip.origin} <span className="arrow">→</span> {trip.destination}
-      </div>
-      <div className="when">{formatDeparture(trip.departureTime)}</div>
-      <div className="meta">
-        <span>{trip.driverName}</span>
-        {trip.carDescription && <span>{trip.carDescription}</span>}
-        <span>{formatPrice(trip.pricePerSeat)}</span>
-        <span className={trip.seatsAvailable === 0 ? 'full' : ''}>
-          {trip.seatsAvailable}/{trip.seatsTotal} seats free
-        </span>
-      </div>
-      {trip.notes && <p className="notes">{trip.notes}</p>}
+  const seatsText = full ? 'No seats left' : `${trip.seatsAvailable} of ${trip.seatsTotal} seats left`;
+  const cardClass = trip.isMine ? 'card card-highlight' : full && !trip.bookedByMe ? 'card card-muted' : 'card';
 
-      <div className="actions">
+  return (
+    <li className={cardClass}>
+      <div className="card-top">
+        <Route from={trip.origin} to={trip.destination} departureTime={trip.departureTime} />
+        <div className="price">
+          <strong>{formatPrice(trip.pricePerSeat)}</strong>
+          {trip.pricePerSeat ? <span>per seat</span> : null}
+        </div>
+      </div>
+
+      {trip.notes && (
+        <p className="card-note">
+          <MessageCircle size={16} aria-hidden="true" />
+          {trip.notes}
+        </p>
+      )}
+
+      <div className="card-bottom">
+        <div className="person">
+          <Avatar name={trip.driverName} />
+          <div>
+            <strong>{trip.driverName}</strong>
+            <span>{[trip.carDescription, seatsText].filter(Boolean).join(' · ')}</span>
+          </div>
+        </div>
+
         {trip.isMine ? (
-          <span className="badge">Your trip</span>
+          <span className="chip chip-primary">Your trip</span>
         ) : trip.bookedByMe ? (
-          <span className="badge ok">Booked</span>
-        ) : trip.seatsAvailable === 0 ? (
-          <span className="badge">Full</span>
+          <span className="chip chip-success">
+            <Check size={14} strokeWidth={3} aria-hidden="true" />
+            Booked
+          </span>
+        ) : full ? (
+          <span className="chip">Full</span>
         ) : (
-          <>
-            <select value={seats} onChange={(e) => setSeats(Number(e.target.value))} disabled={busy}>
-              {Array.from({ length: maxSeats }, (_, i) => i + 1).map((n) => (
-                <option key={n} value={n}>
-                  {n} seat{n > 1 ? 's' : ''}
-                </option>
-              ))}
-            </select>
-            <button onClick={book} disabled={busy}>
+          <div className="actions">
+            <label>
+              <span className="sr-only">Seats to book</span>
+              <select
+                className="select select-compact"
+                value={seats}
+                onChange={(e) => setSeats(Number(e.target.value))}
+                disabled={busy}
+              >
+                {Array.from({ length: maxSeats }, (_, i) => i + 1).map((n) => (
+                  <option key={n} value={n}>
+                    {plural(n, 'seat')}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button type="button" className="btn btn-primary btn-compact" onClick={book} disabled={busy}>
               {busy ? 'Booking…' : 'Book'}
             </button>
-          </>
+          </div>
         )}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && (
+        <p className="card-error" role="alert">
+          {error}
+        </p>
+      )}
     </li>
   );
 }

@@ -1,16 +1,29 @@
-const dateTime = new Intl.DateTimeFormat(undefined, {
-  weekday: 'short',
-  day: 'numeric',
-  month: 'short',
-  hour: '2-digit',
-  minute: '2-digit',
-});
+// The UI is in English, so dates use en-GB (24-hour clock, "Tue 25 Nov") in the browser's time zone.
+const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 
-export const formatDeparture = (iso: string) => dateTime.format(new Date(iso));
+export const formatTime = (iso: string) => time.format(new Date(iso));
 
-export const formatPrice = (price: number | null) => (price == null ? 'Free' : `${price.toFixed(2)} per seat`);
+export const formatDay = (iso: string) => day.format(new Date(iso)).replace(',', '');
+
+export const formatDeparture = (iso: string) => `${formatDay(iso)}, ${formatTime(iso)}`;
+
+/** Amount without the "per seat" label, e.g. "₺25" or "₺12.50"; "Free" when there is no price. */
+export function formatPrice(price: number | null): string {
+  if (price == null || price === 0) return 'Free';
+  return `₺${Number.isInteger(price) ? price : price.toFixed(2)}`;
+}
 
 export const isPast = (iso: string) => new Date(iso).getTime() <= Date.now();
+
+export const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
+
+/** Up to two initials for an avatar: "Elif Yılmaz" → "EY". */
+export function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const letters = parts.length > 1 ? [parts[0], parts[parts.length - 1]] : parts;
+  return letters.map((p) => p[0]!.toLocaleUpperCase()).join('') || '?';
+}
 
 /** Value for <input type="datetime-local"> in the browser's time zone. */
 export function toLocalInputValue(date: Date): string {
