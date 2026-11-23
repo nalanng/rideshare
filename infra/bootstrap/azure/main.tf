@@ -1,9 +1,11 @@
 # Bootstrap (Azure): run ONCE from your workstation with `az login`.
-# Creates what every other stack depends on, so it cannot use a remote backend itself:
+# Creates what every other stack depends on:
 #   - the Terraform state storage account
 #   - the GitHub Actions identity (OIDC federated credentials, no client secret)
 #   - the USD 5 budget alert
-# State stays local (git-ignored). Justified in README "Resources not created by the pipeline".
+# The backend does not exist before the first apply, so that apply runs with local
+# state (backend_override.tf) and the state is then migrated into the storage
+# account it created. See README step 2.
 
 terraform {
   required_version = ">= 1.9"
@@ -11,6 +13,11 @@ terraform {
     azurerm = { source = "hashicorp/azurerm", version = "~> 4.0" }
     azuread = { source = "hashicorp/azuread", version = "~> 3.0" }
     random  = { source = "hashicorp/random", version = "~> 3.6" }
+  }
+  backend "azurerm" {
+    container_name   = "tfstate"
+    key              = "bootstrap-azure.tfstate"
+    use_azuread_auth = true
   }
 }
 

@@ -2,12 +2,17 @@
 # `gcloud auth application-default login`.
 # Creates the state bucket, the GitHub Actions identity (Workload Identity
 # Federation, no service account key) and the budget alert.
-# State stays local (git-ignored). Justified in the README.
+# The bucket does not exist before the first apply, so that apply runs with local
+# state (backend_override.tf) and the state is then migrated into the bucket it
+# created. See README step 4.
 
 terraform {
   required_version = ">= 1.9"
   required_providers {
     google = { source = "hashicorp/google", version = ">= 6.0, < 8.0" }
+  }
+  backend "gcs" {
+    prefix = "bootstrap-gcp"
   }
 }
 
