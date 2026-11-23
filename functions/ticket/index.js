@@ -37,11 +37,18 @@ functions.cloudEvent('generateTicket', async (cloudEvent) => {
     await notifyApi(booking.bookingId, { success: true, ticketObjectName: objectName });
     console.log(JSON.stringify({ message: 'Ticket created', bookingId: booking.bookingId, objectName }));
   } catch (err) {
-    console.error(JSON.stringify({ message: 'Ticket failed', bookingId: booking.bookingId, error: String(err) }));
-    await notifyApi(booking.bookingId, { success: false, error: String(err).slice(0, 500) }).catch((e) =>
-      console.error(JSON.stringify({ message: 'Callback failed', bookingId: booking.bookingId, error: String(e) })));
+    console.error(JSON.stringify({ message: 'Ticket failed', bookingId: booking.bookingId, error: describeError(err) }));
+    await notifyApi(booking.bookingId, { success: false, error: describeError(err).slice(0, 500) }).catch((e) =>
+      console.error(JSON.stringify({ message: 'Callback failed', bookingId: booking.bookingId, error: describeError(e) })));
   }
 });
+
+/** HTTP errors from the API often have an empty body, so keep the status code in the log. */
+function describeError(err) {
+  const status = err?.response?.status ?? err?.status;
+  const text = String(err?.message || err);
+  return status ? `HTTP ${status} ${text}`.trim() : text;
+}
 
 async function notifyApi(bookingId, body) {
   const client = await auth.getIdTokenClient(API_AUDIENCE);
