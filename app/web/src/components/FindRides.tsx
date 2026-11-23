@@ -70,7 +70,7 @@ export function FindRides({ onBooked, onOffer }: { onBooked: () => void; onOffer
       </form>
 
       {error && <ErrorNotice message={error} onRetry={() => void search()} />}
-      {trips === null && !error && <LoadingCards label="Loading rides… the database may take a few seconds to wake up." />}
+      {trips === null && !error && <LoadingCards label="Loading rides…" />}
       {trips?.length === 0 && (
         <EmptyState
           icon={Search}

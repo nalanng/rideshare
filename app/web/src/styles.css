@@ -284,9 +284,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .empty .btn { margin-top: var(--space-2); }
 .notice { margin-top: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-field); font-size: var(--text-small); }
 .notice-error { background: var(--color-danger-subtle); color: var(--color-danger); }
-.notice-error svg { flex: none; }
+.notice svg { flex: none; }
+.notice > span { flex: 1 1 14rem; }
 .notice .btn { margin-left: auto; }
 .notice-info { background: var(--color-surface); color: var(--color-text-muted); }
+.skeleton .notice { margin-top: 0; }
 
 .skeleton { margin-top: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
 .skeleton-line { height: 14px; border-radius: var(--radius-full); background: var(--color-surface); }

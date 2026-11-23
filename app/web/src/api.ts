@@ -78,6 +78,17 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return (await response.json()) as T;
 }
 
+/**
+ * The API scales to zero and its start-up waits for the serverless database to resume,
+ * so the first request after a quiet spell can take up to a minute. Pinging the health
+ * endpoint as soon as the page loads starts both while the user is still signing in.
+ */
+export function wakeApi(): void {
+  fetch(`${config.apiBaseUrl}/healthz`, { mode: 'no-cors', cache: 'no-store' }).catch(() => {
+    /* best effort: the real request will start the API anyway */
+  });
+}
+
 const post = <T>(path: string, body?: unknown) =>
   request<T>(path, { method: 'POST', body: body === undefined ? undefined : JSON.stringify(body) });
 
