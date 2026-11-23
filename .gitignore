@@ -39,3 +39,7 @@ gha-creds-*.json
 .DS_Store
 .vscode/
 .idea/
+
+# Design bridge
+.design/local.json
+.design/work/*/evidence/tmp/

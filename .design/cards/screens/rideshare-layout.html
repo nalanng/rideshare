@@ -1,0 +1,351 @@
+<!-- @dsCard group="Proposals" name="Alternative C — Antalya Yellow" subtitle="User-supplied design system: Mediterranean yellow, navy text, travel-tech layout · Landing, Find a ride, My bookings, mobile" viewport="1280x3600" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alternative C — Antalya Yellow</title>
+<style>
+  /* ===== TOKENS (Antalya Yellow, from the user's design system) ===== */
+  :root {
+    --ds-color-primary: #ffc400;          /* brand: buttons, active states (never as text on white) */
+    --ds-color-primary-hover: #e6af00;
+    --ds-color-primary-light: #fff7d6;    /* selected / highlighted surfaces */
+    --ds-color-primary-dark: #b88600;     /* focus ring only (3.3:1, not for text) */
+    --ds-color-on-primary: #172b4d;       /* navy on yellow: 8.8:1 */
+    --ds-color-bg: #ffffff;
+    --ds-color-surface: #f8f9fa;
+    --ds-color-card: #ffffff;
+    --ds-color-text: #172b4d;
+    --ds-color-text-muted: #64748b;
+    --ds-color-border: #e2e8f0;           /* cards, dividers (decorative) */
+    --ds-color-border-strong: #7f8da3;    /* input outlines: 3.4:1 (WCAG 1.4.11) — added */
+    --ds-color-success: #16803c;
+    --ds-color-success-light: #e8f5ec;
+    --ds-color-error: #dc2626;
+    --ds-space-1: 4px; --ds-space-2: 8px; --ds-space-3: 12px; --ds-space-4: 16px;
+    --ds-space-6: 24px; --ds-space-8: 32px; --ds-space-12: 48px; --ds-space-16: 64px;
+    --ds-radius-input: 12px;
+    --ds-radius-card: 16px;
+    --ds-radius-full: 999px;
+    --ds-font: "GT Eesti", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --ds-type-h1: 40px; --ds-type-h2: 30px; --ds-type-h3: 24px; --ds-type-h4: 20px;
+    --ds-type-body: 16px; --ds-type-small: 14px; --ds-type-caption: 12px;
+    --ds-weight-regular: 400; --ds-weight-semibold: 600; --ds-weight-bold: 700;
+    --ds-control-height: 48px;
+    --ds-shadow-soft: 0 2px 12px rgb(23 43 77 / 0.08);
+    --ds-content-width: 1200px;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d9dde3; font-family: var(--ds-font); color: var(--ds-color-text); line-height: 1.5; }
+  .ds-card { width: 1280px; margin: 0 auto; padding: var(--ds-space-6) 0 var(--ds-space-12); }
+  .ds-variant { margin-bottom: var(--ds-space-12); }
+  .ds-variant-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #3d4450; margin: 0 0 var(--ds-space-2) var(--ds-space-6); font-weight: 600; }
+  .screen { container-type: inline-size; background: var(--ds-color-bg); margin: 0 auto; overflow: hidden; }
+  .screen.desktop { width: 1280px; }
+  .screen.mobile { width: 390px; height: 844px; border-radius: 28px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.15); display: flex; flex-direction: column; }
+
+  /* nav */
+  .topbar { background: var(--ds-color-bg); border-bottom: 1px solid var(--ds-color-border); }
+  .topbar-inner { max-width: var(--ds-content-width); margin: 0 auto; padding: var(--ds-space-3) var(--ds-space-6); display: flex; align-items: center; gap: var(--ds-space-8); }
+  .brand { display: flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-type-h4); font-weight: var(--ds-weight-bold); letter-spacing: -0.01em; white-space: nowrap; }
+  .brand-mark { width: 36px; height: 36px; border-radius: var(--ds-radius-input); background: var(--ds-color-primary); color: var(--ds-color-on-primary); display: grid; place-items: center; }
+  .nav { display: flex; gap: var(--ds-space-1); }
+  .nav a { display: flex; align-items: center; gap: var(--ds-space-2); padding: 0 var(--ds-space-4); min-height: 44px; border-radius: var(--ds-radius-full); font-size: var(--ds-type-small); font-weight: var(--ds-weight-semibold); color: var(--ds-color-text); text-decoration: none; white-space: nowrap; }
+  .nav a.active { background: var(--ds-color-primary); font-weight: var(--ds-weight-bold); }
+  .user { margin-left: auto; display: flex; align-items: center; gap: var(--ds-space-3); font-size: var(--ds-type-small); white-space: nowrap; }
+  .avatar { width: 36px; height: 36px; border-radius: var(--ds-radius-full); background: var(--ds-color-primary-light); color: var(--ds-color-text); display: grid; place-items: center; font-size: var(--ds-type-caption); font-weight: var(--ds-weight-bold); flex: none; border: 1px solid var(--ds-color-border); }
+
+  /* buttons */
+  .btn { font: inherit; font-size: var(--ds-type-body); font-weight: var(--ds-weight-semibold); min-height: var(--ds-control-height); padding: 0 var(--ds-space-6); border-radius: var(--ds-radius-full); border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2); white-space: nowrap; cursor: pointer; transition: background-color 150ms; }
+  .btn-primary { background: var(--ds-color-primary); color: var(--ds-color-on-primary); }
+  .btn-primary.hover { background: var(--ds-color-primary-hover); }
+  .btn-primary.focus { outline: 3px solid var(--ds-color-primary-dark); outline-offset: 2px; }
+  .btn-secondary { background: var(--ds-color-bg); color: var(--ds-color-text); border-color: var(--ds-color-border-strong); }
+  .btn-ghost { background: transparent; color: var(--ds-color-text); padding: 0 var(--ds-space-3); }
+  .btn-ghost.error { color: var(--ds-color-error); }
+  .btn-sm { min-height: 40px; font-size: var(--ds-type-small); padding: 0 var(--ds-space-4); }
+
+  main { max-width: var(--ds-content-width); margin: 0 auto; padding: var(--ds-space-8) var(--ds-space-6) var(--ds-space-12); }
+  h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
+  .h2 { font-size: var(--ds-type-h2); font-weight: var(--ds-weight-bold); }
+  .lead { color: var(--ds-color-text-muted); margin: var(--ds-space-2) 0 0; }
+
+  /* landing */
+  .hero { max-width: var(--ds-content-width); margin: 0 auto; padding: var(--ds-space-16) var(--ds-space-6); display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--ds-space-12); align-items: center; }
+  .hero h1 { font-size: var(--ds-type-h1); font-weight: var(--ds-weight-bold); }
+  .hero h1 mark { background: linear-gradient(transparent 62%, var(--ds-color-primary) 62%); color: inherit; padding: 0 2px; }
+  .hero p { font-size: var(--ds-type-h4); color: var(--ds-color-text-muted); margin: var(--ds-space-4) 0 var(--ds-space-8); line-height: 1.4; }
+  .ms { display: grid; grid-template-columns: 9px 9px; gap: 2px; }
+  .ms i { width: 9px; height: 9px; } .ms i:nth-child(1){background:#f25022} .ms i:nth-child(2){background:#7fba00} .ms i:nth-child(3){background:#00a4ef} .ms i:nth-child(4){background:#ffb900}
+  .hero-note { font-size: var(--ds-type-small); color: var(--ds-color-text-muted); margin-top: var(--ds-space-3); }
+  .how { background: var(--ds-color-surface); border-radius: var(--ds-radius-card); padding: var(--ds-space-8); display: flex; flex-direction: column; gap: var(--ds-space-6); }
+  .how h3 { font-size: var(--ds-type-h4); }
+  .how-item { display: grid; grid-template-columns: 48px 1fr; gap: var(--ds-space-4); align-items: start; }
+  .how-icon { width: 48px; height: 48px; border-radius: var(--ds-radius-full); background: var(--ds-color-primary); color: var(--ds-color-on-primary); display: grid; place-items: center; }
+  .how-item b { display: block; font-size: var(--ds-type-body); }
+  .how-item span { font-size: var(--ds-type-small); color: var(--ds-color-text-muted); }
+
+  /* search */
+  .search { margin-top: var(--ds-space-6); background: var(--ds-color-card); border-radius: var(--ds-radius-card); box-shadow: var(--ds-shadow-soft); border: 1px solid var(--ds-color-border); padding: var(--ds-space-4); display: grid; grid-template-columns: 1fr 1fr 200px auto; gap: var(--ds-space-3); align-items: end; }
+  .field { display: flex; flex-direction: column; gap: var(--ds-space-1); }
+  .field label { font-size: var(--ds-type-small); font-weight: var(--ds-weight-semibold); }
+  .input { min-height: var(--ds-control-height); border: 1px solid var(--ds-color-border-strong); border-radius: var(--ds-radius-input); padding: 0 var(--ds-space-4); display: flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-type-body); background: var(--ds-color-bg); }
+  .input svg { color: var(--ds-color-text-muted); flex: none; }
+  .input.ph { color: var(--ds-color-text-muted); }
+  .input.focus { border-color: var(--ds-color-primary-dark); box-shadow: 0 0 0 3px var(--ds-color-primary-light); }
+
+  .results-head { display: flex; justify-content: space-between; align-items: baseline; margin: var(--ds-space-8) 0 var(--ds-space-4); }
+  .results-head h2 { font-size: var(--ds-type-h4); font-weight: var(--ds-weight-semibold); }
+  .results-head span { font-size: var(--ds-type-small); color: var(--ds-color-text-muted); }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-4); }
+
+  /* trip card */
+  .trip { background: var(--ds-color-card); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-card); padding: var(--ds-space-6); display: flex; flex-direction: column; gap: var(--ds-space-4); }
+  .trip.selected { background: var(--ds-color-primary-light); border-color: var(--ds-color-primary); }
+  .trip.full { background: var(--ds-color-surface); }
+  .trip-top { display: flex; justify-content: space-between; gap: var(--ds-space-4); }
+  .tl { display: grid; grid-template-columns: 76px 16px 1fr; column-gap: var(--ds-space-3); row-gap: var(--ds-space-3); }
+  .tl .t { font-weight: var(--ds-weight-bold); font-size: var(--ds-type-body); }
+  .tl .d { font-size: var(--ds-type-caption); color: var(--ds-color-text-muted); font-weight: var(--ds-weight-regular); display: block; white-space: nowrap; }
+  .tl .dot { position: relative; display: flex; justify-content: center; }
+  .tl .dot::before { content: ""; width: 12px; height: 12px; border-radius: var(--ds-radius-full); border: 3px solid var(--ds-color-text); background: var(--ds-color-bg); margin-top: 6px; box-sizing: border-box; }
+  .tl .dot.start::after { content: ""; position: absolute; top: 18px; bottom: -18px; width: 3px; background: var(--ds-color-text); border-radius: 2px; }
+  .tl .place { font-weight: var(--ds-weight-semibold); font-size: var(--ds-type-body); }
+  .price { font-size: var(--ds-type-h4); font-weight: var(--ds-weight-bold); white-space: nowrap; text-align: right; }
+  .price small { display: block; font-size: var(--ds-type-caption); color: var(--ds-color-text-muted); font-weight: var(--ds-weight-regular); }
+  .trip-bottom { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3); padding-top: var(--ds-space-4); border-top: 1px solid var(--ds-color-border); }
+  .driver { display: flex; align-items: center; gap: var(--ds-space-3); font-size: var(--ds-type-small); }
+  .driver b { display: block; font-size: var(--ds-type-body); font-weight: var(--ds-weight-semibold); }
+  .driver span { color: var(--ds-color-text-muted); }
+  .book { display: flex; gap: var(--ds-space-2); align-items: center; }
+  .select { min-height: 40px; border: 1px solid var(--ds-color-border-strong); border-radius: var(--ds-radius-input); padding: 0 var(--ds-space-3); display: flex; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-type-small); }
+  .note { font-size: var(--ds-type-small); color: var(--ds-color-text-muted); display: flex; gap: var(--ds-space-2); align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-type-small); font-weight: var(--ds-weight-semibold); padding: var(--ds-space-1) var(--ds-space-3); border-radius: var(--ds-radius-full); background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); white-space: nowrap; }
+  .chip.yellow { background: var(--ds-color-primary); border-color: var(--ds-color-primary); }
+  .chip.success { background: var(--ds-color-success-light); color: var(--ds-color-success); border-color: transparent; }
+  .seats { font-size: var(--ds-type-small); color: var(--ds-color-text-muted); white-space: nowrap; }
+
+  /* bookings */
+  .stack { list-style: none; padding: 0; margin: var(--ds-space-6) 0 0; display: flex; flex-direction: column; gap: var(--ds-space-4); }
+  .booking { background: var(--ds-color-card); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-card); padding: var(--ds-space-6); display: grid; grid-template-columns: 1fr 1.2fr auto; gap: var(--ds-space-8); align-items: center; }
+  .steps { display: flex; flex-direction: column; gap: var(--ds-space-3); font-size: var(--ds-type-small); }
+  .steps .s { display: flex; align-items: center; gap: var(--ds-space-3); color: var(--ds-color-text-muted); }
+  .steps .s i { width: 24px; height: 24px; border-radius: var(--ds-radius-full); border: 2px solid var(--ds-color-border-strong); display: grid; place-items: center; flex: none; }
+  .steps .s.done { color: var(--ds-color-text); }
+  .steps .s.done i { background: var(--ds-color-success); border-color: var(--ds-color-success); color: #fff; }
+  .steps .s.active { color: var(--ds-color-text); font-weight: var(--ds-weight-semibold); }
+  .steps .s.active i { border-color: var(--ds-color-primary); border-top-color: transparent; border-width: 3px; }
+  .b-actions { display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-space-2); min-width: 200px; }
+
+  /* mobile */
+  .tabbar { display: flex; flex: none; background: var(--ds-color-bg); border-top: 1px solid var(--ds-color-border); justify-content: space-around; padding: var(--ds-space-2) 0 var(--ds-space-3); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: var(--ds-type-caption); font-weight: var(--ds-weight-semibold); color: var(--ds-color-text-muted); text-decoration: none; min-width: 72px; }
+  .tabbar a span.ic { width: 56px; height: 30px; border-radius: var(--ds-radius-full); display: grid; place-items: center; color: var(--ds-color-text); }
+  .tabbar a.active { color: var(--ds-color-text); font-weight: var(--ds-weight-bold); }
+  .tabbar a.active span.ic { background: var(--ds-color-primary); }
+  @container (max-width: 640px) {
+    .topbar-inner { padding: var(--ds-space-3) var(--ds-space-4); }
+    .topbar-inner .nav, .user .name, .user .btn { display: none; }
+    main { padding: var(--ds-space-6) var(--ds-space-4); flex: 1; overflow: hidden; width: 100%; }
+    .h2 { font-size: var(--ds-type-h3); }
+    .lead { font-size: var(--ds-type-small); }
+    .search { grid-template-columns: 1fr; gap: var(--ds-space-2); padding: var(--ds-space-3); }
+    .search .btn { width: 100%; }
+    .list { grid-template-columns: 1fr; }
+    .trip { padding: var(--ds-space-4); gap: var(--ds-space-3); }
+    .trip-bottom { padding-top: var(--ds-space-3); }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2M8 17h2M14 13h2M14 17h2"/></symbol>
+</svg>
+
+<div class="ds-card" data-ds-id="proposal-c-antalya-yellow">
+
+  <!-- ===================== LANDING ===================== -->
+  <section class="ds-variant" data-ds-variant="desktop-landing">
+    <div class="ds-variant-label">Desktop 1280 · Landing (signed out) · primary button default / hover / keyboard focus</div>
+    <div class="screen desktop">
+      <header class="topbar"><div class="topbar-inner">
+        <div class="brand"><div class="brand-mark"><svg width="20" height="20"><use href="#i-car"/></svg></div>RideShare</div>
+        <div class="user"><button class="btn btn-secondary btn-sm">Sign in</button></div>
+      </div></header>
+      <section class="hero">
+        <div>
+          <h1>Share the ride to <mark>campus</mark>.</h1>
+          <p>Offer the empty seats in your car, or find a ride with someone going your way. Book in seconds and get a PDF ticket.</p>
+          <div style="display:flex; gap: var(--ds-space-4); align-items:center">
+            <button class="btn btn-primary"><span class="ms"><i></i><i></i><i></i><i></i></span>Sign in with Microsoft</button>
+            <button class="btn btn-primary hover"><span class="ms"><i></i><i></i><i></i><i></i></span>Hover</button>
+            <button class="btn btn-primary focus"><span class="ms"><i></i><i></i><i></i><i></i></span>Focus</button>
+          </div>
+          <div class="hero-note">Use your university Microsoft account.</div>
+        </div>
+        <div class="how">
+          <h3>How it works</h3>
+          <div class="how-item"><div class="how-icon"><svg width="22" height="22"><use href="#i-search"/></svg></div><div><b>Find a ride</b><span>Search by place and day; see the driver, car and free seats.</span></div></div>
+          <div class="how-item"><div class="how-icon"><svg width="22" height="22"><use href="#i-plus"/></svg></div><div><b>Offer your empty seats</b><span>Publish a trip in under a minute, free or with a price per seat.</span></div></div>
+          <div class="how-item"><div class="how-icon"><svg width="22" height="22"><use href="#i-ticket"/></svg></div><div><b>Get your ticket</b><span>A PDF ticket with a QR code is created for every booking.</span></div></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== FIND A RIDE ===================== -->
+  <section class="ds-variant" data-ds-variant="desktop-find-a-ride">
+    <div class="ds-variant-label">Desktop 1280 · Find a ride · input focus · bookable / your trip / booked / full</div>
+    <div class="screen desktop">
+      <header class="topbar"><div class="topbar-inner">
+        <div class="brand"><div class="brand-mark"><svg width="20" height="20"><use href="#i-car"/></svg></div>RideShare</div>
+        <nav class="nav">
+          <a class="active" aria-current="page" href="#"><svg width="18" height="18"><use href="#i-search"/></svg>Find a ride</a>
+          <a href="#"><svg width="18" height="18"><use href="#i-plus"/></svg>Offer a ride</a>
+          <a href="#"><svg width="18" height="18"><use href="#i-ticket"/></svg>My bookings</a>
+          <a href="#"><svg width="18" height="18"><use href="#i-car"/></svg>My trips</a>
+        </nav>
+        <div class="user"><div class="avatar">NG</div><span class="name">Nalan Gelir</span><button class="btn btn-ghost btn-sm">Sign out</button></div>
+      </div></header>
+      <main>
+        <h1 class="h2">Where are you going?</h1>
+        <p class="lead">Rides offered by other students, soonest first.</p>
+        <form class="search">
+          <div class="field"><label>Leaving from</label><div class="input ph"><svg width="18" height="18"><use href="#i-pin"/></svg>Any place</div></div>
+          <div class="field"><label>Going to</label><div class="input focus"><svg width="18" height="18"><use href="#i-pin"/></svg>Campus</div></div>
+          <div class="field"><label>Date</label><div class="input"><svg width="18" height="18"><use href="#i-cal"/></svg>Tue, 25 Nov</div></div>
+          <button class="btn btn-primary" type="button"><svg width="18" height="18"><use href="#i-search"/></svg>Search</button>
+        </form>
+        <div class="results-head"><h2>4 rides</h2><span>Tue, 25 Nov · to “Campus”</span></div>
+        <ul class="list">
+          <li class="trip">
+            <div class="trip-top">
+              <div class="tl"><div class="t">08:00<span class="d">Tue 25 Nov</span></div><div class="dot start"></div><div class="place">Konyaaltı</div><div></div><div class="dot"></div><div class="place">Campus main gate</div></div>
+              <div class="price">₺25<small>per seat</small></div>
+            </div>
+            <div class="note"><svg width="16" height="16"><use href="#i-msg"/></svg>Meeting point: Migros parking lot, 5 min before.</div>
+            <div class="trip-bottom">
+              <div class="driver"><div class="avatar">EY</div><div><b>Elif Yılmaz</b><span>Grey Clio · 2 of 3 seats left</span></div></div>
+              <div class="book"><div class="select">1 seat <svg width="14" height="14"><use href="#i-chev"/></svg></div><button class="btn btn-primary btn-sm">Book</button></div>
+            </div>
+          </li>
+          <li class="trip selected">
+            <div class="trip-top">
+              <div class="tl"><div class="t">08:30<span class="d">Tue 25 Nov</span></div><div class="dot start"></div><div class="place">Lara</div><div></div><div class="dot"></div><div class="place">Campus library</div></div>
+              <div class="price">Free<small>&nbsp;</small></div>
+            </div>
+            <div class="trip-bottom">
+              <div class="driver"><div class="avatar">NG</div><div><b>Nalan Gelir</b><span>3 of 4 seats left</span></div></div>
+              <span class="chip yellow"><svg width="14" height="14"><use href="#i-car"/></svg>Your trip</span>
+            </div>
+          </li>
+          <li class="trip">
+            <div class="trip-top">
+              <div class="tl"><div class="t">09:15<span class="d">Tue 25 Nov</span></div><div class="dot start"></div><div class="place">Muratpaşa</div><div></div><div class="dot"></div><div class="place">Campus main gate</div></div>
+              <div class="price">₺20<small>per seat</small></div>
+            </div>
+            <div class="trip-bottom">
+              <div class="driver"><div class="avatar">MK</div><div><b>Mert Kaya</b><span>White Egea · 1 of 3 seats left</span></div></div>
+              <span class="chip success"><svg width="14" height="14"><use href="#i-check"/></svg>Booked</span>
+            </div>
+          </li>
+          <li class="trip full">
+            <div class="trip-top">
+              <div class="tl"><div class="t">10:00<span class="d">Tue 25 Nov</span></div><div class="dot start"></div><div class="place">Kepez</div><div></div><div class="dot"></div><div class="place">Campus sports hall</div></div>
+              <div class="price">₺15<small>per seat</small></div>
+            </div>
+            <div class="trip-bottom">
+              <div class="driver"><div class="avatar">SA</div><div><b>Selin Aksoy</b><span>Blue Corolla</span></div></div>
+              <span class="chip">Full</span>
+            </div>
+          </li>
+        </ul>
+      </main>
+    </div>
+  </section>
+
+  <!-- ===================== MY BOOKINGS ===================== -->
+  <section class="ds-variant" data-ds-variant="desktop-my-bookings">
+    <div class="ds-variant-label">Desktop 1280 · My bookings · ticket being created / ticket ready</div>
+    <div class="screen desktop">
+      <main>
+        <h1 class="h2">My bookings</h1>
+        <p class="lead">Your seats and PDF tickets. Tickets are created on Google Cloud a few seconds after you book.</p>
+        <ul class="stack">
+          <li class="booking">
+            <div class="tl"><div class="t">09:15<span class="d">Tue 25 Nov</span></div><div class="dot start"></div><div class="place">Muratpaşa</div><div></div><div class="dot"></div><div class="place">Campus main gate</div></div>
+            <div class="steps">
+              <div class="s done"><i><svg width="12" height="12"><use href="#i-check"/></svg></i>Seat booked · 1 seat · ₺20 · Mert Kaya</div>
+              <div class="s active"><i></i>Creating your ticket…</div>
+              <div class="s"><i></i>Ticket ready to download</div>
+            </div>
+            <div class="b-actions"><button class="btn btn-ghost error btn-sm">Cancel booking</button></div>
+          </li>
+          <li class="booking">
+            <div class="tl"><div class="t">08:00<span class="d">Wed 26 Nov</span></div><div class="dot start"></div><div class="place">Konyaaltı</div><div></div><div class="dot"></div><div class="place">Campus main gate</div></div>
+            <div class="steps">
+              <div class="s done"><i><svg width="12" height="12"><use href="#i-check"/></svg></i>Seat booked · 2 seats · ₺25 each · Elif Yılmaz</div>
+              <div class="s done"><i><svg width="12" height="12"><use href="#i-check"/></svg></i>Ticket created</div>
+              <div class="s done"><i><svg width="12" height="12"><use href="#i-check"/></svg></i>Ready to download</div>
+            </div>
+            <div class="b-actions"><button class="btn btn-primary"><svg width="18" height="18"><use href="#i-down"/></svg>Download ticket</button><button class="btn btn-ghost error btn-sm">Cancel booking</button></div>
+          </li>
+        </ul>
+      </main>
+    </div>
+  </section>
+
+  <!-- ===================== MOBILE ===================== -->
+  <section class="ds-variant" data-ds-variant="mobile-find-a-ride">
+    <div class="ds-variant-label">Mobile 390 · Find a ride · bottom tab bar with yellow active pill</div>
+    <div class="screen mobile">
+      <header class="topbar"><div class="topbar-inner">
+        <div class="brand"><div class="brand-mark"><svg width="20" height="20"><use href="#i-car"/></svg></div>RideShare</div>
+        <div class="user"><div class="avatar">NG</div></div>
+      </div></header>
+      <main>
+        <h1 class="h2">Where are you going?</h1>
+        <form class="search">
+          <div class="input ph"><svg width="18" height="18"><use href="#i-pin"/></svg>Leaving from</div>
+          <div class="input"><svg width="18" height="18"><use href="#i-pin"/></svg>Campus</div>
+          <div class="input"><svg width="18" height="18"><use href="#i-cal"/></svg>Tue, 25 Nov</div>
+          <button class="btn btn-primary" type="button"><svg width="18" height="18"><use href="#i-search"/></svg>Search</button>
+        </form>
+        <div class="results-head"><h2>4 rides</h2><span>Tue, 25 Nov</span></div>
+        <ul class="list">
+          <li class="trip">
+            <div class="trip-top">
+              <div class="tl"><div class="t">08:00</div><div class="dot start"></div><div class="place">Konyaaltı</div><div></div><div class="dot"></div><div class="place">Campus main gate</div></div>
+              <div class="price">₺25<small>per seat</small></div>
+            </div>
+            <div class="trip-bottom">
+              <div class="driver"><div class="avatar">EY</div><div><b>Elif Yılmaz</b><span>2 of 3 left</span></div></div>
+              <button class="btn btn-primary btn-sm">Book</button>
+            </div>
+          </li>
+        </ul>
+      </main>
+      <nav class="tabbar">
+        <a class="active" href="#"><span class="ic"><svg width="22" height="22"><use href="#i-search"/></svg></span>Find</a>
+        <a href="#"><span class="ic"><svg width="22" height="22"><use href="#i-plus"/></svg></span>Offer</a>
+        <a href="#"><span class="ic"><svg width="22" height="22"><use href="#i-ticket"/></svg></span>Bookings</a>
+        <a href="#"><span class="ic"><svg width="22" height="22"><use href="#i-car"/></svg></span>My trips</a>
+      </nav>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
