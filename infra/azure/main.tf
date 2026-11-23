@@ -116,6 +116,14 @@ resource "azurerm_role_assignment" "deployer_writes_secrets" {
   principal_id         = data.azurerm_client_config.current.object_id
 }
 
+# The project admin (whoever applies infra/identity) can see which secrets exist
+# and when they changed, but not their values.
+resource "azurerm_role_assignment" "admin_reads_vault_metadata" {
+  scope                = azurerm_key_vault.main.id
+  role_definition_name = "Key Vault Reader"
+  principal_id         = local.identity.admin_object_id
+}
+
 # RBAC assignments take a moment to propagate.
 resource "time_sleep" "rbac" {
   depends_on      = [azurerm_role_assignment.deployer_writes_secrets, azurerm_role_assignment.api_reads_secrets]

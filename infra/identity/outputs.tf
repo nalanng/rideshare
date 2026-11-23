@@ -22,3 +22,9 @@ output "gcp_federation_audience" {
 output "spa_redirect_uris" {
   value = local.spa_redirect_uris
 }
+
+# The person who applies this stack administers the project; infra/azure gives
+# them read-only access to Key Vault metadata so they can see which secrets exist.
+output "admin_object_id" {
+  value = data.azuread_client_config.current.object_id
+}
