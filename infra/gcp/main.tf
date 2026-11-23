@@ -7,6 +7,7 @@ terraform {
   required_providers {
     google  = { source = "hashicorp/google", version = ">= 6.0, < 8.0" }
     archive = { source = "hashicorp/archive", version = "~> 2.4" }
+    time    = { source = "hashicorp/time", version = "~> 0.12" }
   }
   backend "gcs" {
     prefix = "gcp"
@@ -152,6 +153,15 @@ resource "google_project_iam_member" "builder" {
   member  = "serviceAccount:${google_service_account.builder.email}"
 }
 
+# New IAM grants take a minute or two to reach Cloud Build. Without this wait a fresh
+# deploy (for example after `terraform destroy`) starts the build too early and fails
+# with "Access to bucket gcf-v2-sources-… denied".
+resource "time_sleep" "builder_iam" {
+  create_duration = "90s"
+  triggers        = { roles = join(",", sort(keys(google_project_iam_member.builder))) }
+  depends_on      = [google_project_iam_member.builder]
+}
+
 # Function source: zipped from the repository on every apply; a new hash redeploys.
 data "archive_file" "ticket" {
   type        = "zip"
@@ -222,7 +232,7 @@ resource "google_cloudfunctions2_function" "ticket" {
     service_account_email = google_service_account.ticket.email
   }
 
-  depends_on = [google_project_iam_member.builder]
+  depends_on = [time_sleep.builder_iam]
 }
 
 # Eventarc delivers the Pub/Sub message by invoking the underlying Cloud Run service.
