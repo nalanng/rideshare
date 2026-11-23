@@ -78,6 +78,11 @@ resource "azurerm_static_web_app" "web" {
   sku_tier            = "Free"
   sku_size            = "Free"
   tags                = local.tags
+
+  # The deploy step records the GitHub repository on the app; Terraform does not manage it.
+  lifecycle {
+    ignore_changes = [repository_url, repository_branch]
+  }
 }
 
 # ----------------------------------------------------------------------- identity
@@ -176,7 +181,7 @@ resource "azapi_resource" "database" {
 
   body = {
     sku = {
-      name     = "GP_S_Gen5_2"
+      name     = "GP_S_Gen5" # Azure stores GP_S_Gen5_2 as GP_S_Gen5 + capacity 2
       tier     = "GeneralPurpose"
       family   = "Gen5"
       capacity = 2
@@ -226,6 +231,12 @@ resource "azurerm_container_app_environment" "main" {
   location                   = azurerm_resource_group.main.location
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
   tags                       = local.tags
+
+  # Azure puts new environments on the serverless Consumption workload profile by
+  # itself. Declaring it would force a replacement, so Terraform leaves it alone.
+  lifecycle {
+    ignore_changes = [workload_profile]
+  }
 }
 
 resource "azurerm_container_app" "api" {
@@ -293,6 +304,11 @@ resource "azurerm_container_app" "api" {
         path      = "/healthz"
       }
     }
+  }
+
+  # Set by Azure together with the environment's workload profile (see above).
+  lifecycle {
+    ignore_changes = [workload_profile_name]
   }
 
   depends_on = [azurerm_key_vault_secret.sql_connection]
