@@ -123,6 +123,9 @@ Google Cloud, function → API callback on Azure.
 GitHub only holds **repository variables** (IDs and names), no secrets. `gitleaks`
 scans the full history on every pull request.
 
+Whoever applies `infra/identity` gets **Key Vault Reader** on the vault. The portal then
+shows which secrets exist and when they changed, but not their values.
+
 > Terraform state contains the generated SQL password. Both state backends are
 > private, encrypted, versioned and reachable only with Entra ID / Google IAM.
 
@@ -150,8 +153,8 @@ app/
 functions/
   ticket/             Cloud Run function (Node.js 22, pdfkit + qrcode)
 infra/
-  bootstrap/azure/    state storage, GitHub OIDC identity, budget   (local state, run once)
-  bootstrap/gcp/      state bucket, GitHub WIF, Azure WIF pool, budget (local state, run once)
+  bootstrap/azure/    state storage, GitHub OIDC identity, budget   (run once, state then moved to remote)
+  bootstrap/gcp/      state bucket, GitHub WIF, Azure WIF pool, budget (run once, state then moved to remote)
   identity/           Entra ID app registrations                     (remote state, run locally)
   azure/              Azure application stack                        (remote state, CI)
   gcp/                Google Cloud application stack                 (remote state, CI)
@@ -173,13 +176,19 @@ infra/
 
 1. **Budget alerts first.** They are created in steps 2 and 4. If your offer rejects the
    Terraform budget, create a USD 5 alert in the portal and set `create_budget = false`.
-2. **Azure bootstrap** (local state):
+2. **Azure bootstrap.** Its backend is the storage account it creates, so the first apply
+   uses local state and then moves it there:
    ```bash
    az login
    cd infra/bootstrap/azure
    cp terraform.tfvars.example terraform.tfvars   # fill in
+   printf 'terraform {\n  backend "local" {}\n}\n' > backend_override.tf
    terraform init && terraform apply
    terraform output github_variables
+   rm backend_override.tf
+   terraform init -migrate-state \
+     -backend-config="resource_group_name=<TFSTATE_RESOURCE_GROUP>" \
+     -backend-config="storage_account_name=<TFSTATE_STORAGE>"
    ```
    Newer GitHub repositories put immutable IDs in the OIDC subject
    (`repo:owner@<id>/name@<id>:…`). Set `github_oidc_subject_prefix` to the output of
@@ -193,13 +202,17 @@ infra/
                   -backend-config="storage_account_name=<TFSTATE_STORAGE>"
    terraform apply
    ```
-4. **Google Cloud bootstrap** (local state; needs `tenant_id` and `gcp_federation_audience` from step 3):
+4. **Google Cloud bootstrap** (needs `tenant_id` and `gcp_federation_audience` from step 3).
+   Same pattern: local state for the first apply, then into the bucket it created:
    ```bash
    gcloud auth application-default login
    cd infra/bootstrap/gcp
    cp terraform.tfvars.example terraform.tfvars   # fill in
+   printf 'terraform {\n  backend "local" {}\n}\n' > backend_override.tf
    terraform init && terraform apply
    terraform output github_variables
+   rm backend_override.tf
+   terraform init -migrate-state -backend-config="bucket=<GCP_TFSTATE_BUCKET>"
    ```
 5. **GitHub repository variables** (Settings → Secrets and variables → Actions → *Variables*):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `TFSTATE_RESOURCE_GROUP`,
@@ -221,6 +234,9 @@ Before the first commit, run `terraform fmt -recursive infra` once so the PR for
   and deploys the front end.
 - After recording the demo → run **Destroy environment** (type `destroy`). Bootstrap and
   identity stay, so the next deploy recreates everything.
+- To remove the bootstrap stacks as well, first move their state back to local (add the
+  `backend_override.tf` from step 2 and run `terraform init -migrate-state`), because
+  `terraform destroy` deletes the storage that holds it.
 
 ### Local development
 
@@ -245,12 +261,13 @@ Creator` on the `rideshare-api` service account, and your IP in `developer_ip`.
 
 | Resource | How | Why |
 |---|---|---|
-| `infra/bootstrap/*` (state storage, CI identities, Azure WIF pool, budgets) | Terraform, applied from a workstation, **local state** | The state backend and the CI identity must exist before any remote-state or OIDC-based run. The Azure WIF pool is here because deleted pools block their ID for 30 days, which would break destroy/re-create of `infra/gcp`. |
+| `infra/bootstrap/*` (state storage, CI identities, Azure WIF pool, budgets) | Terraform, applied from a workstation; first apply with local state, then the state is migrated into the backend it created | The state backend and the CI identity must exist before any remote-state or OIDC-based run. The Azure WIF pool is here because deleted pools block their ID for 30 days, which would break destroy/re-create of `infra/gcp`. |
 | `infra/identity` (Entra app registrations) | Terraform, applied from a workstation, remote state | Creating app registrations needs Microsoft Graph permissions; giving them to the CI identity requires tenant-admin consent. |
 | Azure subscription, Google Cloud project and billing link | Portal / console | Accounts and billing cannot be created with project-level credentials. |
 | GA4 property and web data stream | Google Analytics UI | There is no official Terraform provider for GA4. |
 | GHCR package visibility (public) | GitHub UI, once | Lets Container Apps pull the image without stored registry credentials. |
 | GitHub repository variables | GitHub UI | Identifiers that connect the workflows to the clouds; no secrets. |
+| Demo passenger account (`passenger@<tenant>.onmicrosoft.com`) | Entra admin center | A second user to show a booking made by someone other than the driver. Creating users with Terraform would put their password in state. |
 
 ## Costs
 
@@ -283,6 +300,12 @@ so check them against the providers' current pricing pages.
 
 - Database schema is created with `EnsureCreated`; a real project would run EF Core
   migrations in the pipeline.
+- Scale to zero has a price: after about 5 idle minutes the API container stops, and
+  after an idle hour the database pauses. The next request then waits up to a minute.
+  The front end pings `/healthz` as soon as the page opens, so most of that happens while
+  the user signs in, and the loading screen says the server is waking up. Keeping one
+  replica warm would cost a few dollars a month; keeping the database online would use up
+  the free offer within days.
 - The API connects to SQL with a password from Key Vault. Microsoft Entra-only SQL
   authentication with the managed identity would remove that secret entirely.
 - The booking is committed before the Pub/Sub message is sent. A transactional outbox
