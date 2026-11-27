@@ -84,7 +84,7 @@ resource "google_storage_bucket" "tickets" {
 # ------------------------------------------------------------- booking queue
 resource "google_pubsub_topic" "bookings" {
   name                       = local.booking_topic_name
-  labels                     = local.labels
+  labels                     = merge(local.labels, { purpose = "booking-events" })
   message_retention_duration = "86400s"
   depends_on                 = [google_project_service.apis]
 }
