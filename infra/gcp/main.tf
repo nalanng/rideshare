@@ -66,7 +66,7 @@ resource "google_storage_bucket" "tickets" {
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced" # private: only short-lived signed URLs give access
   force_destroy               = true       # allows `terraform destroy` after the demo
-  labels                      = local.labels
+  labels                      = merge(local.labels, { purpose = "ticket-pdfs" })
 
   soft_delete_policy {
     retention_duration_seconds = 0 # no paid soft-delete copies for a demo bucket
