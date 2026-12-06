@@ -5,7 +5,7 @@ Drivers offer the empty seats in their car; passengers search for a ride, book s
 download a **PDF ticket with a QR code**. Tickets are produced by a queue-triggered
 serverless function on Google Cloud.
 
-> **Demo video:** _add the link here (YouTube unlisted / OneDrive / Google Drive)_
+> **Demo video:** [Watch on Google Drive](https://drive.google.com/file/d/1A5EzBaAoA92Tm5g_gtg217PY5WhssFyi/view) (about 8 minutes)
 
 The app is deliberately small. The interesting part is the cloud architecture: two
 providers that trust each other **without any shared secret or service-account key**.
