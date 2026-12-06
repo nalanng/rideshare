@@ -294,7 +294,7 @@ so check them against the providers' current pricing pages.
 
 | Member | Contribution |
 |---|---|
-| Nalan _(surname)_ | Sole member: architecture, application code, Terraform, CI/CD, documentation, demo |
+| Nalan Gelir | Sole member: architecture, application code, Terraform, CI/CD, documentation, demo |
 
 ## Known limitations and possible improvements
 
