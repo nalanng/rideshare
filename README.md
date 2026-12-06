@@ -288,7 +288,18 @@ so check them against the providers' current pricing pages.
 | Cloud Build, Artifact Registry | Free build minutes; 0.5 GB of images free | $0 to $0.20 |
 | **Total** | | **≈ $0 to $1, budget alert at $5** |
 
-**Actual cost:** _add screenshots of Azure Cost Management and Google Cloud Billing here._
+**Actual cost (November 2026, the month the project ran):** effectively zero on both clouds.
+
+- **Azure:** under $0.01 in total, against a $5 monthly budget. By service from 1 November to
+  6 December: Key Vault $0.00036, Storage (Terraform state) $0.00014, SQL Database, Log
+  Analytics and Bandwidth $0.00. Container Apps and Static Web Apps stayed inside their free
+  allowances and do not appear at all.
+- **Google Cloud:** ₺0.00. Cloud Run functions used ₺0.14, which the free tier cancelled
+  ("Other savings"); Pub/Sub, Artifact Registry and Cloud Storage were ₺0.00.
+
+![Azure Cost Management, November 2026: under $0.01, budget $5.00 per month](docs/images/cost-azure.png)
+
+![Google Cloud Billing report, November 2026: ₺0.00 after ₺0.14 of free-tier savings](docs/images/cost-gcp.png)
 
 ## Contribution
 
